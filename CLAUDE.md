@@ -1,4 +1,4 @@
-# Tessel
+# Tessella
 
 AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And Lock, Workspaces, Grab And Move, Window Hopper)을 하나로 합친 Windows 창 관리 앱이다. **완전 포터블**(설치 없음, 시스템에 흔적 없음)이 최우선 요구사항이다.
 
@@ -15,7 +15,7 @@ AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And L
 
 ## 기술 스택 (2026-12-11 확정 — 근거는 `docs/portable-design.md` 11절)
 
-- C# / .NET 10, NativeAOT 단일 exe, `win-x64`만. 대상 OS는 Windows 11. 폴더는 `src/Tessel/`(앱)·`tests/Tessel.Tests/`(xUnit)
+- C# / .NET 10, NativeAOT 단일 exe, `win-x64`만. 대상 OS는 Windows 11. 폴더는 `src/Tessella/`(앱)·`tests/Tessella.Tests/`(xUnit)
 - Win32 API 선언은 CsWin32로 생성한다(AOT 모드). exe에 들어가는 외부 NuGet 패키지는 0개 — 빌드 전용 도구와 테스트 도구만 허용한다
 - WinForms·WPF는 쓰지 않는다. 설정 창은 Win32 표준 컨트롤로, 존 오버레이·레이아웃 에디터는 Direct2D(그래픽 카드 사용)로 그린다. 글자·효과를 넣을 때는 `spikes/D2DTrace`로 흔적을 다시 잰다
 - 화면 문구는 한국어·영어(자동/선택), 로그와 설정 키는 영어. 버전은 네 자리(`0.1.0.0`). 라이선스는 GPL-3.0-or-later
@@ -43,15 +43,15 @@ AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And L
 
 ## 검증
 
-- 포터블 여부는 Windows Sandbox에서 실행 전후를 비교해 확인한다. Tessel이 쓰거나 Tessel 때문에 생긴 흔적(레지스트리·AppData·예약 작업·드라이버 캐시)이 없어야 한다. Windows가 모든 프로그램에 남기는 기록은 `docs/portable-design.md` 2절의 예외 목록만 허용한다.
+- 포터블 여부는 Windows Sandbox에서 실행 전후를 비교해 확인한다. Tessella가 쓰거나 Tessella 때문에 생긴 흔적(레지스트리·AppData·예약 작업·드라이버 캐시)이 없어야 한다. Windows가 모든 프로그램에 남기는 기록은 `docs/portable-design.md` 2절의 예외 목록만 허용한다.
 - 창 상태를 바꾸는 기능은 앱을 강제 종료한 뒤 다시 실행했을 때 원래대로 돌아오는지 테스트한다.
 - 멀티 모니터, 혼합 DPI, 관리자 권한 창을 테스트 시나리오에 포함한다.
 - 자세한 체크리스트는 `docs/portable-design.md` 12절.
 
 ## 빌드
 
-- `dotnet build Tessel.slnx` → `dotnet publish src/Tessel/Tessel.csproj -c Release -r win-x64` (exe: `src/Tessel/bin/Release/net10.0-windows/win-x64/publish/Tessel.exe`)
-- 테스트는 csproj 경로를 적는다: `dotnet test tests/Tessel.Tests/Tessel.Tests.csproj`. 결정용 실험 프로그램은 `spikes/`(솔루션 밖)
+- `dotnet build Tessella.slnx` → `dotnet publish src/Tessella/Tessella.csproj -c Release -r win-x64` (exe: `src/Tessella/bin/Release/net10.0-windows/win-x64/publish/Tessella.exe`)
+- 테스트는 csproj 경로를 적는다: `dotnet test tests/Tessella.Tests/Tessella.Tests.csproj`. 결정용 실험 프로그램은 `spikes/`(솔루션 밖)
 
 ## 작업 흐름
 

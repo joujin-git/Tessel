@@ -1,4 +1,4 @@
-# Tessel 하네스 공통 함수 — KoEnVue 하네스(E:\dev\KoEnVue)에서 가져와 Tessel 에 맞췄다.
+# Tessella 하네스 공통 함수 — KoEnVue 하네스(E:\dev\KoEnVue)에서 가져와 Tessella 에 맞췄다.
 # 날짜가 붙은 주석(「2026-07-22 실측」 등)은 KoEnVue 에서 겪고 고친 기록이다.
 $ErrorActionPreference = 'Stop'
 $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
@@ -8,7 +8,7 @@ $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 # ── 공유 임계 상수 (단일 진실원) ──────────────────────────────────────────
 # CLAUDE.md 줄 제한 — claude-md-size-check.ps1(InstructionsLoaded 가드)과 harness-status
 # 스킬이 공유. 두 곳에 독립 하드코딩하면 한쪽만 바뀔 때 drift → 여기로 단일화(AUDIT 매직넘버).
-# Tessel 은 포터블 절대 규칙·구현 원칙을 CLAUDE.md 에 직접 두므로 KoEnVue(30)보다 넉넉히 둔다.
+# Tessella 는 포터블 절대 규칙·구현 원칙을 CLAUDE.md 에 직접 두므로 KoEnVue(30)보다 넉넉히 둔다.
 $ClaudeMdLineLimit = 60
 
 function Read-HookInput {
@@ -67,7 +67,7 @@ function Get-TodaySessionFile {
         try {
             # FileMode.CreateNew: Test-Path 이후 다른 hook 이 먼저 만들었으면 IOException — 그대로 둔다.
             # (KoEnVue 원본은 Set-Content -NoClobber 였는데 Set-Content 에는 그 매개변수가 없어 매번
-            #  예외 → catch 로 삼켜져 머리말이 한 번도 써지지 않았다. 2026-12-11 Tessel 이식 중 발견.)
+            #  예외 → catch 로 삼켜져 머리말이 한 번도 써지지 않았다. 2026-12-11 Tessella 이식 중 발견.)
             $fs = [System.IO.File]::Open($path, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::Read)
             try {
                 $sw = New-Object System.IO.StreamWriter($fs, [System.Text.UTF8Encoding]::new($false))
@@ -323,7 +323,7 @@ function Invoke-Push {
 # 구 post-edit-doc-sync.ps1(매 Edit/Write PostToolUse, 콜드스타트 ~245ms/편집)의 매핑을 여기로
 # 단일화(P4) — stop-record 가 턴 끝에 dirty 파일을 한 번에 통과시켜 리마인더를 만든다.
 # 더 구체적인 패턴(app.manifest·csproj)이 일반형(*.cs)보다 앞서야 한다 — 첫 매치 우선.
-# 폴더별 규칙(src/Tessel/Core·App, spikes)은 *.cs 규칙보다 위에 둔다(docs/harness.md §5).
+# 폴더별 규칙(src/Tessella/Core·App, spikes)은 *.cs 규칙보다 위에 둔다(docs/harness.md §5).
 # 반환: @( @{ Docs=[]; Reason=''; Sample='' } ) — Docs 조합별 1건(dedup).
 function Get-DocSyncReminders {
     param([string[]]$Files)
@@ -335,8 +335,8 @@ function Get-DocSyncReminders {
         @{ Pattern = '(^|/)NuGet\.config$'; Docs = @('docs/portable-design.md'); Reason = 'NuGet 소스 변경. 외부 피드 추가면 /security-review 필수.' }
         @{ Pattern = '^tests/'; Docs = @('docs/portable-design.md'); Reason = '테스트 변경 — portable-design §12 검증 체크리스트와 맞는지 확인' }
         @{ Pattern = '^spikes/'; Docs = @('spikes/README.md', 'docs/portable-design.md'); Reason = '결정용 실험 변경 — 결과를 spikes/README.md 에 남기고, 결정이 바뀌면 portable-design §11 도' }
-        @{ Pattern = '^src/Tessel/Core/'; Docs = @('docs/portable-design.md', 'docs/features.md'); Reason = 'Core 변경 (Windows 기반 — 훅·저널·DPI·창 열거). 포터블 규칙·구현 원칙 서술(portable-design)과 기능 동작(features)이 맞는지 확인. Core 는 App 을 참조하지 않는다.' }
-        @{ Pattern = '^src/Tessel/App/'; Docs = @('docs/features.md', 'docs/roadmap.md'); Reason = 'App 변경 (Tessel 기능) — 해당 기능 ID 항목(features)과 단계 완료 기준(roadmap)을 갱신.' }
+        @{ Pattern = '^src/Tessella/Core/'; Docs = @('docs/portable-design.md', 'docs/features.md'); Reason = 'Core 변경 (Windows 기반 — 훅·저널·DPI·창 열거). 포터블 규칙·구현 원칙 서술(portable-design)과 기능 동작(features)이 맞는지 확인. Core 는 App 을 참조하지 않는다.' }
+        @{ Pattern = '^src/Tessella/App/'; Docs = @('docs/features.md', 'docs/roadmap.md'); Reason = 'App 변경 (Tessella 기능) — 해당 기능 ID 항목(features)과 단계 완료 기준(roadmap)을 갱신.' }
         @{ Pattern = '\.cs$'; Docs = @('docs/features.md', 'docs/roadmap.md'); Reason = '코드 변경 — 기능 동작이 바뀌었으면 features.md 의 해당 기능 ID 항목, 단계 완료 기준을 채웠으면 roadmap.md 를 갱신. 포터블 규칙(CLAUDE.md 1~6)을 건드리면 portable-design.md 도.' }
         @{ Pattern = '^\.github/'; Docs = @('docs/harness.md'); Reason = 'CI 변경' }
         @{ Pattern = '^\.claude/'; Docs = @('docs/harness.md'); Reason = '하네스 설정 변경' }
@@ -574,7 +574,7 @@ function Write-HookError {
 # (auto-compaction 이 turn 종료와 근접) append 할 때 블록 인터리브(깨진 markdown) 방지.
 function Add-SessionBlock {
     param([string]$Path, [string]$Content)
-    $mutex = New-Object System.Threading.Mutex($false, 'Tessel-session-md')
+    $mutex = New-Object System.Threading.Mutex($false, 'Tessella-session-md')
     $acquired = $false
     try {
         try { $acquired = $mutex.WaitOne(2000) } catch [System.Threading.AbandonedMutexException] { $acquired = $true }

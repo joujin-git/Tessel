@@ -1,4 +1,4 @@
-# Tessel
+# Tessella
 
 AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And Lock, Workspaces, Grab And Move, Window Hopper)을 하나로 합친 Windows 11용 창 관리 앱입니다. 설치 없이 exe 하나로 동작하고, 시스템에 흔적을 남기지 않는 **완전 포터블**을 목표로 합니다.
 

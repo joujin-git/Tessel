@@ -45,7 +45,7 @@ unsafe
 
     // ── 2) COM (GeneratedComInterface) — 가상 데스크톱 관리자 (공개 문서화된 인터페이스) ──
     // 콘솔 앱의 주 스레드는 .NET 런타임이 이미 MTA 로 초기화해 두므로 STA 요청은 RPC_E_CHANGED_MODE 가 정상이다.
-    // (Tessel 앱은 Main 에 [STAThread] 가 있어 런타임이 STA 로 초기화한다.)
+    // (Tessella 앱은 Main 에 [STAThread] 가 있어 런타임이 STA 로 초기화한다.)
     HRESULT init = PInvoke.CoInitializeEx(COINIT.COINIT_APARTMENTTHREADED);
     bool alreadyMta = init == HRESULT.RPC_E_CHANGED_MODE;
     Report("CoInitializeEx", init.Succeeded || alreadyMta, $"hr=0x{init.Value:X8}{(alreadyMta ? " (런타임이 이미 MTA 로 초기화 — 정상)" : "")}");

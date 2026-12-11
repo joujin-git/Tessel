@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/Tessel/Tessel.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/Tessel.Tests/Tessel.Tests.csproj" />
-  </Folder>
-</Solution>

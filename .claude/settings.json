@@ -23,7 +23,7 @@
       "PowerShell(git filter-branch:*)"
     ]
   },
-  "autoMemoryDirectory": "E:/dev/Tessel/.claude/memory",
+  "autoMemoryDirectory": "E:/dev/Tessella/.claude/memory",
   "env": {
     "CLAUDE_CODE_USE_POWERSHELL_TOOL": "1"
   },

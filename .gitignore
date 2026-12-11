@@ -481,7 +481,7 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# --- Tessel ---
+# --- Tessella ---
 # 로컬 전용 Claude Code 설정
 .claude/settings.local.json
 CLAUDE.local.md

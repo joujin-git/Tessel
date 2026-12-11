@@ -19,7 +19,7 @@ ultracode 멀티에이전트 워크플로우(`Workflow` 도구로 실행). 각 `
 | `log(msg)` | — | 진행 메시지 1줄 |
 | `args` | — | `Workflow({ args })` 로 넘긴 값 (undefined 가능 → 가드) |
 | `budget` | `{ total, spent(), remaining() }` | total 은 null 가능. `!budget.total` 단락이 "예산 모르면 무제한"이 되지 않도록 round/개수 hard cap 병행 |
-| `agentType` | `explorer`/`planner`/`reviewer`/`verifier`/`claude` | Tessel 서브에이전트 재사용. `claude` = catch-all 범용. 미지정 = 기본 워크플로우 에이전트. **`docs-keeper`·`historian` 은 노드로 쓰지 않는다** — Edit/Write 권한 보유라 워크플로우 in-flight 중 파일을 고치면 위험하므로 메인 세션 위임 전용 (각 정의 파일에 명시) |
+| `agentType` | `explorer`/`planner`/`reviewer`/`verifier`/`claude` | Tessella 서브에이전트 재사용. `claude` = catch-all 범용. 미지정 = 기본 워크플로우 에이전트. **`docs-keeper`·`historian` 은 노드로 쓰지 않는다** — Edit/Write 권한 보유라 워크플로우 in-flight 중 파일을 고치면 위험하므로 메인 세션 위임 전용 (각 정의 파일에 명시) |
 
 ## 작성 주의 (실측 함정)
 

@@ -60,27 +60,27 @@ const BUILD_SCHEMA = {
 const DIMENSIONS = [
   {
     key: 'correctness',
-    prompt: `Tessel (Windows 창 관리 앱 — AquaSnap·PowerToys 창 기능 통합, C#/.NET 10 NativeAOT 단일 exe, 완전 포터블) 의 다음 범위를 correctness 관점에서 리뷰하라: ${SCOPE}.
+    prompt: `Tessella (Windows 창 관리 앱 — AquaSnap·PowerToys 창 기능 통합, C#/.NET 10 NativeAOT 단일 exe, 완전 포터블) 의 다음 범위를 correctness 관점에서 리뷰하라: ${SCOPE}.
 로직 버그, off-by-one, null/빈값 처리 누락, 잘못된 분기, 리소스 누수(핸들/GDI/Direct2D/메모리), 예외 경로의 상태 일관성을 본다. 창 좌표는 DWMWA_EXTENDED_FRAME_BOUNDS 기준인지, Per-Monitor V2 DPI·멀티 모니터·음수 좌표에서 틈/겹침이 생기지 않는지도 본다.
 각 발견에 file:line 과 근거를 명시. 추측이면 severity 를 낮게, 확실한 것만 critical/high.`,
   },
   {
     key: 'security',
-    prompt: `Tessel 의 다음 범위를 보안 관점에서 리뷰하라: ${SCOPE}.
+    prompt: `Tessella 의 다음 범위를 보안 관점에서 리뷰하라: ${SCOPE}.
 중점: Win32 P/Invoke 시그니처의 marshalling 안전성, app.manifest(uiAccess 금지·asInvoker), 「관리자로 다시 시작」 경로, 다른 프로세스 창을 다루는 신뢰 경계(UIPI — 관리자 창은 감지해 건너뛰기), 설정 JSON·CLI 인자·단일 인스턴스 인자 전달의 입력 검증, DLL 인젝션·in-context 훅 금지(포터블 규칙 5).
 각 발견에 file:line 과 근거. 확실한 것만 high 이상.`,
   },
   {
     key: 'invariant',
     agentType: 'reviewer',
-    prompt: `Tessel 의 포터블 절대 규칙 1~6 과 구현 원칙(CLAUDE.md 가 정본)을 전수 점검하라. 위반을 finding 으로 보고(없으면 빈 배열).
+    prompt: `Tessella 의 포터블 절대 규칙 1~6 과 구현 원칙(CLAUDE.md 가 정본)을 전수 점검하라. 위반을 finding 으로 보고(없으면 빈 배열).
 범위: ${SCOPE}. 너의 §0 대로 CLAUDE.md 를 새로 Read 하고 §1 점검표의 grep 을 전수 실행한 뒤, 매치마다 맥락을 읽어 위반 여부를 판정하라(매치 = 위반 아님 — 사용자가 켠 옵션의 예외 등은 규칙 4 가 허용). 각 위반에 grep 명령과 매치 위치를 file:line 으로.
 추가 — 릴리즈 리스크 2건을 명시 점검: (1) 버전 일관성 — csproj 버전·최신 git 태그·CHANGELOG(있으면) 최상단이 일치하는지, (2) 저널 — 다른 프로세스 창 상태를 바꾸는 모든 호출(SetWindowPos 의 topmost, SetLayeredWindowAttributes, SetParent, ShowWindow 숨기기 등) 앞에 state\\journal.json 기록이 있고, 정상 종료·재실행 시 원복 경로가 있는지(규칙 6).`,
   },
   {
     key: 'concurrency',
-    prompt: `Tessel 의 다음 범위를 동시성/레이스 관점에서 리뷰하라: ${SCOPE}.
-Tessel 은 LL 마우스·키보드 훅 콜백 → 큐 → 처리 스레드, WinEvent 콜백, UI 메시지 루프(오버레이·트레이)로 이루어진다. LL 훅 콜백 안의 무거운 처리(즉시 반환 원칙 위반), 큐 경합, 공유 상태 접근(lock/volatile 누락), 설정 핫 리로드와 사용 사이의 경합, WndProc 재진입, 타임아웃 없는 SendMessage 로 응답 없는 창에 막히는 경로, 저널 쓰기 경합을 본다.
+    prompt: `Tessella 의 다음 범위를 동시성/레이스 관점에서 리뷰하라: ${SCOPE}.
+Tessella 는 LL 마우스·키보드 훅 콜백 → 큐 → 처리 스레드, WinEvent 콜백, UI 메시지 루프(오버레이·트레이)로 이루어진다. LL 훅 콜백 안의 무거운 처리(즉시 반환 원칙 위반), 큐 경합, 공유 상태 접근(lock/volatile 누락), 설정 핫 리로드와 사용 사이의 경합, WndProc 재진입, 타임아웃 없는 SendMessage 로 응답 없는 창에 막히는 경로, 저널 쓰기 경합을 본다.
 각 발견에 file:line 과 재현 시나리오. 확실한 것만 high 이상.`,
   },
 ]
@@ -109,7 +109,7 @@ const results = await pipeline(
 phase('Build')
 // 릴리즈 게이트 — 코드 리뷰만으론 '실제로 빌드·publish 되는가'를 못 봄. verifier 노드로 빌드 검증 포함.
 const build = await agent(
-  `Tessel 릴리즈 빌드 게이트. 순서대로 실행하고 결과 보고:
+  `Tessella 릴리즈 빌드 게이트. 순서대로 실행하고 결과 보고:
 1. dotnet build (debug) — 경고/에러 수
 2. dotnet publish -c Release -r win-x64 (NativeAOT) — 경고/에러, 산출물 크기, publish 폴더에 exe 하나만 있는지
 3. tests/ 아래 *.Tests.csproj 가 있으면 그 경로를 명시해 dotnet test — 통과/실패 수 (bare dotnet test 금지). 없으면 test 는 해당없음

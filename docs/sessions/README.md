@@ -1,6 +1,6 @@
-# Sessions log — Tessel
+# Sessions log — Tessella
 
-이 디렉토리는 Tessel 작업 세션의 누적 기록입니다. **장비 간 작업 연속성**을 위해 git 으로 추적되며, 사람과 Claude 양쪽이 읽기 쉬운 형식으로 유지됩니다.
+이 디렉토리는 Tessella 작업 세션의 누적 기록입니다. **장비 간 작업 연속성**을 위해 git 으로 추적되며, 사람과 Claude 양쪽이 읽기 쉬운 형식으로 유지됩니다.
 
 ## 규칙
 

@@ -7,8 +7,8 @@ $source = if ($payload) { [string]$payload.source } else { 'startup' }
 
 $root = Get-ProjectRoot
 $lines = New-Object System.Collections.Generic.List[string]
-$lines.Add("[harness] Tessel 하네스 활성화 — 작업은 thinking mode + effort(적응형)로 수행됩니다. 단순 작업은 가볍게, 복잡한 작업은 깊게.")
-$lines.Add("기본 규칙: model=opus(fast mode 미사용 — 품질 우선), effort=xhigh, language=korean. CLAUDE.md 의 포터블 절대 규칙 1~6 준수가 필수입니다. (P1~P6 은 Tessel 에서 규칙이 아니라 개발 단계 — docs/roadmap.md)")
+$lines.Add("[harness] Tessella 하네스 활성화 — 작업은 thinking mode + effort(적응형)로 수행됩니다. 단순 작업은 가볍게, 복잡한 작업은 깊게.")
+$lines.Add("기본 규칙: model=opus(fast mode 미사용 — 품질 우선), effort=xhigh, language=korean. CLAUDE.md 의 포터블 절대 규칙 1~6 준수가 필수입니다. (P1~P6 은 Tessella 에서 규칙이 아니라 개발 단계 — docs/roadmap.md)")
 $lines.Add("멀티에이전트(Workflow)는 큰 작업에만 수동 호출 — 코드리뷰·감사·릴리즈·설계비교·버그헌트. 일상 작업은 단일 세션 + 필요 시 서브에이전트(explorer/verifier 등).")
 $lines.Add('')
 

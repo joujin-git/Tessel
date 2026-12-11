@@ -1,4 +1,4 @@
-# Tessel 개발 단계
+# Tessella 개발 단계
 
 기능 ID는 `docs/features.md`, 설계 원칙은 `docs/portable-design.md`를 따른다.
 

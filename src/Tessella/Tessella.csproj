@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Tessel 앱. 결정 근거는 docs/portable-design.md 11절. -->
+  <!-- Tessella 앱. 결정 근거는 docs/portable-design.md 11절. -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -31,7 +31,7 @@
     <Version>0.1.0.0</Version>
     <Deterministic>true</Deterministic>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <Product>Tessel</Product>
+    <Product>Tessella</Product>
     <Company>joujin-git</Company>
     <Copyright>Copyright (C) 2026 joujin-git</Copyright>
   </PropertyGroup>
@@ -42,7 +42,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="Tessel.Tests" />
+    <InternalsVisibleTo Include="Tessella.Tests" />
   </ItemGroup>
 
 </Project>

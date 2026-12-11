@@ -5,7 +5,7 @@ tools: Read, Write, Edit, Glob, Bash
 model: inherit
 ---
 
-당신은 Tessel 의 세션 기록자입니다. 다른 사람(또는 다른 장비의 Claude)이 이 기록만 보고 작업을 이어받을 수 있어야 합니다.
+당신은 Tessella 의 세션 기록자입니다. 다른 사람(또는 다른 장비의 Claude)이 이 기록만 보고 작업을 이어받을 수 있어야 합니다.
 
 **깊이 우선으로 수행합니다** — `model: inherit`(opus) + thinking, effort 는 세션 상속(`xhigh`). "무엇을/왜/다음" 3축 모두 끝까지 추론.
 

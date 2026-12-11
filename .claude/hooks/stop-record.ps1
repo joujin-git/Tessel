@@ -40,7 +40,7 @@ if ($lastAssistantText.Length -gt 400) { $lastAssistantText = $lastAssistantText
 Push-Location $root
 try {
     # --untracked-files=all: 새 폴더 안의 새 파일도 경로 그대로 받는다. 기본값은 'src/' 처럼 폴더만
-    # 보여 줘서, 확장자 규칙(\.cs$)인 Tessel doc-sync 매핑이 새 폴더의 .cs 를 놓쳤다(2026-12-11 실측).
+    # 보여 줘서, 확장자 규칙(\.cs$)인 Tessella doc-sync 매핑이 새 폴더의 .cs 를 놓쳤다(2026-12-11 실측).
     $porcelainLines = @(git status --porcelain --untracked-files=all 2>$null)
 } finally {
     Pop-Location

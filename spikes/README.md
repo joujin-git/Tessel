@@ -1,6 +1,6 @@
 # spikes — 결정용 실험 프로그램
 
-기술 결정을 내리기 전에 사실을 확인하려고 만든 작은 프로그램들이다. **앱 빌드에 들어가지 않는다**(솔루션 `Tessel.slnx` 에 없음). 다른 장비나 드라이버 업데이트 뒤에 같은 실험을 다시 돌릴 수 있도록 남겨 둔다. AOT·CsWin32 설정은 `src/Tessel/Tessel.csproj` 와 같게 맞춘다 — 그래야 결과가 앱에 그대로 적용된다.
+기술 결정을 내리기 전에 사실을 확인하려고 만든 작은 프로그램들이다. **앱 빌드에 들어가지 않는다**(솔루션 `Tessella.slnx` 에 없음). 다른 장비나 드라이버 업데이트 뒤에 같은 실험을 다시 돌릴 수 있도록 남겨 둔다. AOT·CsWin32 설정은 `src/Tessella/Tessella.csproj` 와 같게 맞춘다 — 그래야 결과가 앱에 그대로 적용된다.
 
 ## InteropCheck — CsWin32 선언이 NativeAOT exe 에서 동작하는가
 
@@ -15,7 +15,7 @@ CsWin32 AOT 모드(`CsWin32RunAsBuildTask` + `DisableRuntimeMarshalling`)로 만
 - 일반 함수: `FindWindow`, `GetForegroundWindow`, `GetWindowRect`, `DwmGetWindowAttribute(DWMWA_EXTENDED_FRAME_BOUNDS)`, `GetDpiForWindow` 정상
 - 같은 창의 `GetWindowRect` 는 `(-7,0)-(1727,1399)`, DWM 실제 경계는 `(0,0)-(1720,1392)` — Windows 10/11 의 보이지 않는 리사이즈 테두리(7px)가 실제로 있음을 확인. CLAUDE.md 구현 원칙(좌표는 `DWMWA_EXTENDED_FRAME_BOUNDS` 기준)의 근거
 - COM: `IVirtualDesktopManager` 생성, `IsWindowOnCurrentVirtualDesktop`, `GetWindowDesktopId` 정상
-- 콘솔 프로그램의 주 스레드는 .NET 런타임이 이미 MTA 로 초기화해 두어 `CoInitializeEx(STA)` 가 `RPC_E_CHANGED_MODE` 를 돌려준다(정상). Tessel 앱은 `Main` 에 `[STAThread]` 가 있다
+- 콘솔 프로그램의 주 스레드는 .NET 런타임이 이미 MTA 로 초기화해 두어 `CoInitializeEx(STA)` 가 `RPC_E_CHANGED_MODE` 를 돌려준다(정상). Tessella 앱은 `Main` 에 `[STAThread]` 가 있다
 
 **함께 확인한 것 — Windows 버전 경고(CA1416)**: CsWin32 는 API 마다 최소 Windows 버전을 표시해 경고를 낸다. `net10.0-windows` 의 기본 최소 OS 가 Windows 7 이라서다.
 - 소스에 `[assembly: SupportedOSPlatform("windows10.0.22000")]` 를 적어도 경고가 그대로였다

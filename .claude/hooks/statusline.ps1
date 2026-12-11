@@ -38,7 +38,7 @@ try {
 $parts = @()
 $parts += "[$model · $effort]"
 if ($branch) { $parts += "git:$branch$dirty" }
-$parts += 'Tessel 하네스'
+$parts += 'Tessella 하네스'
 
 [Console]::Out.Write(($parts -join ' | '))
 exit 0

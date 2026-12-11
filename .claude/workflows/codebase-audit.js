@@ -42,7 +42,7 @@ const MAX_MODULES = 24
 
 phase('Scope')
 const scoped = await agent(
-  `Tessel 코드베이스에서 감사 대상 모듈/파일 목록을 만들어라. 저장소의 .cs 파일(bin/·obj/·tests/·spikes/·.claude/ 제외 — spikes 는 결정용 실험 코드)을 응집도 있는 단위(파일 또는 하위폴더)로 그룹화해 최대 ${MAX_MODULES}개 모듈 경로를 반환(초과 시 응집도 높은 단위로 병합). 엔트리포인트(Program*.cs)도 포함.`,
+  `Tessella 코드베이스에서 감사 대상 모듈/파일 목록을 만들어라. 저장소의 .cs 파일(bin/·obj/·tests/·spikes/·.claude/ 제외 — spikes 는 결정용 실험 코드)을 응집도 있는 단위(파일 또는 하위폴더)로 그룹화해 최대 ${MAX_MODULES}개 모듈 경로를 반환(초과 시 응집도 높은 단위로 병합). 엔트리포인트(Program*.cs)도 포함.`,
   { label: 'scope', phase: 'Scope', agentType: 'explorer', schema: FILES_SCHEMA }
 )
 // null(Scope 에이전트 실패/schema 위반)과 빈 결과(정상 0개)를 구분 — null 을 []로 흡수하면 'modules 0개'로
@@ -58,7 +58,7 @@ phase('Audit')
 const audited = await pipeline(
   modules,
   (m) => agent(
-    `Tessel 의 다음 모듈을 정독 감사하라: ${m}.
+    `Tessella 의 다음 모듈을 정독 감사하라: ${m}.
 버그·레이스·견고성·중복 구현·매직넘버·명명·죽은 코드·성능·문서 drift(docs/features.md 기능 ID 와 동작 일치) 를 본다. 각 issue 에 file:line·근거·수정 제안.
 포터블 규칙(CLAUDE.md 1~6): exe 옆 config/logs/state 만 사용, AppData·레지스트리·작업 스케줄러 쓰기 금지(사용자 opt-in 예외는 원복 경로 필수), 서비스·드라이버·DLL 인젝션 금지(out-of-context WinEvent·LL 훅만), 다른 프로세스 창 변경 전 journal 기록. 구현 원칙: LL 훅 콜백 즉시 반환, DPI·프레임 보정, WM_NCHITTEST 는 SendMessageTimeout, UIPI 창 건너뛰기, 가상 데스크톱 COM 실패 격리.`,
     { label: `audit:${m}`, phase: 'Audit', schema: ISSUES_SCHEMA }
@@ -67,7 +67,7 @@ const audited = await pipeline(
 
 phase('Gate')
 const gate = await agent(
-  `Tessel 의 포터블 절대 규칙 1~6 과 구현 원칙을 전수 검증하라. CLAUDE.md 를 새로 Read 하고 너의 §1 점검표 grep 을 모두 실행한 뒤 매치마다 맥락으로 위반 여부를 판정해 issue 로 보고(없으면 빈 배열). 각 위반에 grep 명령·매치 위치를 file:line 으로.`,
+  `Tessella 의 포터블 절대 규칙 1~6 과 구현 원칙을 전수 검증하라. CLAUDE.md 를 새로 Read 하고 너의 §1 점검표 grep 을 모두 실행한 뒤 매치마다 맥락으로 위반 여부를 판정해 issue 로 보고(없으면 빈 배열). 각 위반에 grep 명령·매치 위치를 file:line 으로.`,
   { label: 'gate:portable-rules', phase: 'Gate', agentType: 'reviewer', schema: ISSUES_SCHEMA }
 )
 

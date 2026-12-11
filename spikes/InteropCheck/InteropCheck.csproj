@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!-- 실험: CsWin32 AOT 모드로 만든 선언이 NativeAOT exe 에서 동작하는가 (일반 함수 + COM).
-       AOT·CsWin32 설정은 src/Tessel/Tessel.csproj 와 같게 둔다 — 그래야 결과가 앱에 그대로 적용된다. -->
+       AOT·CsWin32 설정은 src/Tessella/Tessella.csproj 와 같게 둔다 — 그래야 결과가 앱에 그대로 적용된다. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>

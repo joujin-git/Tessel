@@ -3,7 +3,7 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
 
-namespace Tessel.Tests;
+namespace Tessella.Tests;
 
 /// <summary>
 /// 뼈대 확인용 — 테스트 프로젝트가 앱 프로젝트를 참조하고 실제로 테스트가 실행되는지 본다

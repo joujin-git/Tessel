@@ -1,11 +1,11 @@
-# Tessel 포터블 설계와 구현 원칙
+# Tessella 포터블 설계와 구현 원칙
 
 `CLAUDE.md`의 "포터블 절대 규칙"과 "구현 원칙"을 자세히 풀어 둔 문서다.
 
 ## 1. 파일 배치
 
 ```
-Tessel.exe
+Tessella.exe
 config\
   settings.json          # 일반 설정, 단축키, 제외 앱
   layouts\*.json         # 사용자 존 레이아웃 (EDIT-06)
@@ -14,7 +14,7 @@ state\
   journal.json           # 다른 창에 가한 변경 기록 (원복용, 5절)
   zone-history.json      # 앱별 마지막 존 (MEM-01)
 logs\
-  tessel-YYYYMMDD.log
+  tessella-YYYYMMDD.log
 ```
 
 - 모든 경로는 exe가 있는 폴더를 기준으로 계산한다
@@ -31,12 +31,12 @@ logs\
 | 관리자 권한 자동 시작 | 작업 스케줄러에 작업 등록 | 별도 opt-in, 흔적 제거 메뉴로 삭제 |
 | Windows 기본 스냅 끄기 | 시스템 설정 변경 | 변경 전 값을 저장해 두고, 옵션을 끄거나 앱을 종료할 때 원복 |
 
-- "흔적 제거" 메뉴: Tessel이 시스템에 만든 것(바로가기, 예약 작업, 바뀐 시스템 설정)을 한 번에 원래대로 돌린다
+- "흔적 제거" 메뉴: Tessella가 시스템에 만든 것(바로가기, 예약 작업, 바뀐 시스템 설정)을 한 번에 원래대로 돌린다
 - HKCU의 Run 키도 레지스트리이므로 자동 시작에 쓰지 않는다
 
 ### Windows가 자동으로 남기는 기록 (예외)
 
-Tessel이 쓰지 않아도 Windows가 모든 프로그램에 대해 남기는 기록이 있다. 어떤 구현으로도 막을 수 없으므로 포터블 검증에서는 아래 목록만 예외로 둔다(2026-12-11 결정). 이 목록에 없는 흔적은 Tessel의 결함이다.
+Tessella가 쓰지 않아도 Windows가 모든 프로그램에 대해 남기는 기록이 있다. 어떤 구현으로도 막을 수 없으므로 포터블 검증에서는 아래 목록만 예외로 둔다(2026-12-11 결정). 이 목록에 없는 흔적은 Tessella의 결함이다.
 
 | 기록 | 위치 | 남는 조건 |
 |---|---|---|
@@ -44,8 +44,8 @@ Tessel이 쓰지 않아도 Windows가 모든 프로그램에 대해 남기는 �
 | 실행 기록 | `C:\Windows\Prefetch`, BAM(`HKLM\SYSTEM\CurrentControlSet\Services\bam`), Amcache | Windows가 실행한 프로그램마다 기록한다. 이 노트북에서 Prefetch가 켜져 있고(`EnablePrefetcher=3`) BAM 키가 있음을 확인했다. 내용은 관리자 권한이 있어야 볼 수 있다 |
 | 탐색기 실행 기록 | `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist`, 최근 항목, 점프 목록 | 탐색기에서 더블클릭해 실행했을 때 |
 
-- 그래픽 드라이버의 셰이더 캐시(`%LOCALAPPDATA%\D3DSCache`, `%LOCALAPPDATA%\AMD\DxCache` 등)는 **예외가 아니다**. Tessel이 그래픽 카드로 그려서 생기는 흔적이므로 Tessel 책임이다. 이 노트북에는 GPU를 쓴 앱마다 `D3DSCache` 아래 폴더가 생겨 있다(2026-12-11 기준 9개). 2026-12-11 실험에서 Direct2D로 사각형·타원을 그렸을 때는 이런 캐시가 생기지 않았다(11절, `spikes/README.md`)
-- "흔적 제거" 메뉴는 이 예외 목록을 지우지 않는다. Windows가 관리하는 기록이고, Tessel이 떠 있는 동안에는 다시 만들어지기 때문이다
+- 그래픽 드라이버의 셰이더 캐시(`%LOCALAPPDATA%\D3DSCache`, `%LOCALAPPDATA%\AMD\DxCache` 등)는 **예외가 아니다**. Tessella가 그래픽 카드로 그려서 생기는 흔적이므로 Tessella 책임이다. 이 노트북에는 GPU를 쓴 앱마다 `D3DSCache` 아래 폴더가 생겨 있다(2026-12-11 기준 9개). 2026-12-11 실험에서 Direct2D로 사각형·타원을 그렸을 때는 이런 캐시가 생기지 않았다(11절, `spikes/README.md`)
+- "흔적 제거" 메뉴는 이 예외 목록을 지우지 않는다. Windows가 관리하는 기록이고, Tessella가 떠 있는 동안에는 다시 만들어지기 때문이다
 
 ## 3. 전역 감시 구조 (DLL 인젝션 없음)
 
@@ -130,23 +130,23 @@ Tessel이 쓰지 않아도 Windows가 모든 프로그램에 대해 남기는 �
 |---|---|---|
 | 언어·런타임 | C# / .NET 10, NativeAOT 단일 exe | .NET 런타임 설치 없이 exe 하나로 돈다 |
 | 대상 | Windows 11, `win-x64`만 | 개발 노트북(Windows 11, x64)과 Windows Sandbox로 확인할 수 있는 범위와 지원 범위를 맞춘다. Windows 10은 2025년 10월에 지원이 끝났다. ARM에서는 x64 에뮬레이션으로 돌고, 코드는 CPU에 기대지 않게 써서 나중에 ARM64 빌드만 추가할 수 있게 한다 |
-| Win32 API 선언 | CsWin32 (Microsoft 공식 소스 생성기) | Tessel은 창·훅·DWM·가상 데스크톱·Direct2D까지 다뤄 선언할 API가 많고 COM 방식 API가 섞인다. 손으로 쓰면 COM 함수 표 순서 실수가 실행 중 충돌로 이어진다. 빌드할 때만 쓰고 exe에는 아무것도 더하지 않는다 |
+| Win32 API 선언 | CsWin32 (Microsoft 공식 소스 생성기) | Tessella는 창·훅·DWM·가상 데스크톱·Direct2D까지 다뤄 선언할 API가 많고 COM 방식 API가 섞인다. 손으로 쓰면 COM 함수 표 순서 실수가 실행 중 충돌로 이어진다. 빌드할 때만 쓰고 exe에는 아무것도 더하지 않는다 |
 | 외부 NuGet | exe에 들어가는 패키지 0개. 빌드 전용 도구(CsWin32)와 테스트 도구(xUnit)만 허용. 패키지 원본은 저장소의 `NuGet.config`로 nuget.org 하나만 쓴다 | 남의 코드가 exe에 섞이지 않아 흔적·보안·크기를 통제하기 쉽다. 설정 JSON(System.Text.Json 소스 생성)과 로그는 .NET 기본 기능으로 한다 |
 | 설정 창 | Win32 표준 컨트롤 | 버튼·체크박스·목록을 직접 그리지 않아도 되고 키보드·접근성이 기본으로 따라온다 |
 | 존 오버레이·레이아웃 에디터 | Direct2D, 그래픽 카드 사용 (기본 렌더 타깃) | 화면 품질(반투명·가장자리·애니메이션)이 가장 좋다. 2026-12-11 흔적 실험에서 그래픽 카드·소프트웨어 모드 모두 그래픽 캐시·레지스트리·AppData 흔적이 0건이었다(아래) |
 | 화면 언어 | 한국어·영어 (자동/한국어/영어 선택) | 화면 문구는 처음부터 한 곳(문구 표)에 모은다. 로그와 설정 파일 키는 영어 |
-| 폴더 | `src/Tessel/`(앱 — `Core/` Windows 기반, `App/` Tessel 기능, App→Core 한 방향), `tests/Tessel.Tests/`(xUnit v2), `spikes/`(결정용 실험, 솔루션 밖), 솔루션 `Tessel.slnx` | 앱 빌드에 테스트·실험 코드가 섞이지 않는다. 저널·훅 같은 기반이 기능 코드에 섞이지 않는다 |
+| 폴더 | `src/Tessella/`(앱 — `Core/` Windows 기반, `App/` Tessella 기능, App→Core 한 방향), `tests/Tessella.Tests/`(xUnit v2), `spikes/`(결정용 실험, 솔루션 밖), 솔루션 `Tessella.slnx` | 앱 빌드에 테스트·실험 코드가 섞이지 않는다. 저널·훅 같은 기반이 기능 코드에 섞이지 않는다 |
 | 버전 | 네 자리(`0.1.0.0`) — csproj·git 태그·변경 기록·릴리즈 제목 모두 같은 형식 | KoEnVue와 같은 규칙. Windows 파일 버전 표시와 그대로 맞는다 |
 | 라이선스 | GPL-3.0-or-later (`LICENSE`) | 고쳐서 배포하는 사람도 소스를 같은 조건으로 공개해야 한다. 소스 파일 첫 줄에 `// SPDX-License-Identifier: GPL-3.0-or-later`를 둔다 |
 
 - 빌드와 테스트는 Windows에서만 한다. NativeAOT는 다른 OS용 크로스 컴파일을 지원하지 않는다
 - **CsWin32 AOT 설정**: 공식 문서가 권장하는 `<CsWin32RunAsBuildTask>true</CsWin32RunAsBuildTask>`와 `<DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>`를 쓴다. 이때 `LibraryImport`와 `GeneratedComInterface` 기반 코드가 생성된다. 2026-12-11 `spikes/InteropCheck`로 publish한 exe에서 일반 함수와 COM(`IVirtualDesktopManager`)이 모두 동작함을 확인했다. Direct2D·DXGI COM도 `spikes/D2DTrace`에서 동작했다
 - **Windows 버전 경고(CA1416)는 끈다**: CsWin32는 API마다 최소 Windows 버전을 표시하는데 `net10.0-windows`의 기본 최소 OS가 Windows 7이라 경고가 쏟아진다. 최소 OS만 올리면 `NETSDK1135` 빌드 오류이고, 대상 프레임워크에 Windows 버전을 적으면 Windows 런타임 연동 코드가 exe에 들어가 커진다(`spikes/InteropCheck` 실험에서 1.8MB→3.5MB). Windows 11(10.0.22000)보다 새 API를 쓰는지는 reviewer가 생성 코드로 확인한다(2026-12-11 결정)
-- **Direct2D 흔적 실험** (2026-12-11): `spikes/D2DTrace`로 대조군(Direct2D 안 씀)·그래픽 카드 2회·소프트웨어 1회를 돌려 실행 전후의 그래픽 캐시 폴더·HKCU 그래픽 키·AppData 전체를 비교했다. Tessel 쪽 흔적은 모두 0건이었다(같은 시간 다른 프로그램의 쓰기는 매번 수십~수백 건 잡혀 측정이 동작함을 확인). 기본 어댑터는 NVIDIA RTX 4060이었다. **글자(DirectWrite)·효과·비트맵과 AMD·Intel이 기본인 장비는 아직 확인하지 않았다** — 그런 그리기를 넣을 때 같은 스크립트로 다시 재고, 흔적이 나오면 사용자에게 다시 확인한다. 자세한 결과는 `spikes/README.md`
+- **Direct2D 흔적 실험** (2026-12-11): `spikes/D2DTrace`로 대조군(Direct2D 안 씀)·그래픽 카드 2회·소프트웨어 1회를 돌려 실행 전후의 그래픽 캐시 폴더·HKCU 그래픽 키·AppData 전체를 비교했다. Tessella 쪽 흔적은 모두 0건이었다(같은 시간 다른 프로그램의 쓰기는 매번 수십~수백 건 잡혀 측정이 동작함을 확인). 기본 어댑터는 NVIDIA RTX 4060이었다. **글자(DirectWrite)·효과·비트맵과 AMD·Intel이 기본인 장비는 아직 확인하지 않았다** — 그런 그리기를 넣을 때 같은 스크립트로 다시 재고, 흔적이 나오면 사용자에게 다시 확인한다. 자세한 결과는 `spikes/README.md`
 
 ## 12. 검증 체크리스트
 
-- [ ] Windows Sandbox에서 실행했다가 종료한 뒤, 레지스트리·AppData·예약 작업·드라이버 캐시에 Tessel 때문에 생긴 흔적이 없다 (2절의 Windows 자동 기록 예외만 허용)
+- [ ] Windows Sandbox에서 실행했다가 종료한 뒤, 레지스트리·AppData·예약 작업·드라이버 캐시에 Tessella 때문에 생긴 흔적이 없다 (2절의 Windows 자동 기록 예외만 허용)
 - [ ] 투명도·항상 위·트레이 숨김·Reparent를 적용한 상태에서 작업 관리자로 강제 종료 → 다시 실행하면 모두 원복된다
 - [ ] 혼합 DPI 멀티 모니터에서 존 사이에 틈이나 겹침이 없다
 - [ ] 관리자 권한 창: 일반 권한일 때는 건너뛰고 알리며, 관리자로 다시 시작하면 제어된다

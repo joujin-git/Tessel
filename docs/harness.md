@@ -1,13 +1,13 @@
-# Claude Code 하네스 — Tessel
+# Claude Code 하네스 — Tessella
 
-Tessel 작업을 위한 Claude Code 하네스 구성 레퍼런스다. **KoEnVue 하네스(`E:\dev\KoEnVue`)를 가져와 Tessel 에 맞췄다** — 각 결정의 경위와 실측 기록은 KoEnVue 의 `docs/harness.md` 에 있고, 이 문서는 Tessel 에서 지금 동작하는 방식만 적는다. CLAUDE.md 는 프로젝트 규칙만 담고, 하네스 운영 규칙은 여기에 둔다.
+Tessella 작업을 위한 Claude Code 하네스 구성 레퍼런스다. **KoEnVue 하네스(`E:\dev\KoEnVue`)를 가져와 Tessella 에 맞췄다** — 각 결정의 경위와 실측 기록은 KoEnVue 의 `docs/harness.md` 에 있고, 이 문서는 Tessella 에서 지금 동작하는 방식만 적는다. CLAUDE.md 는 프로젝트 규칙만 담고, 하네스 운영 규칙은 여기에 둔다.
 
 ## 0. 첫 사용 가이드
 
-**이게 뭐예요?** "하네스"는 Claude Code 가 Tessel 에서 일관되게 동작하도록 잡아 주는 설정 묶음이다 — 모델·작업 깊이, 코드를 바꾸면 문서 동기화 안내, 큰 작업만 여러 AI 가 나눠 교차검증(워크플로우), 매 턴 세션 기록과 자동 push, 세션이 끝날 때 자동 저장 등.
+**이게 뭐예요?** "하네스"는 Claude Code 가 Tessella 에서 일관되게 동작하도록 잡아 주는 설정 묶음이다 — 모델·작업 깊이, 코드를 바꾸면 문서 동기화 안내, 큰 작업만 여러 AI 가 나눠 교차검증(워크플로우), 매 턴 세션 기록과 자동 push, 세션이 끝날 때 자동 저장 등.
 
 **처음 써보기**:
-1. **Claude Code 실행** — 데스크탑 앱에서 이 폴더를 열거나 터미널에서 `claude`. 세션 시작 컨텍스트에 `[harness] Tessel 하네스 활성화` 문구가 들어오면 켜진 것이다(SessionStart hook 산출물). 터미널에서는 아래 statusLine 에 `[opus · xhigh] | git:main | Tessel 하네스` 도 보이지만, 데스크탑 앱은 커스텀 statusLine 을 표시하지 않는다
+1. **Claude Code 실행** — 데스크탑 앱에서 이 폴더를 열거나 터미널에서 `claude`. 세션 시작 컨텍스트에 `[harness] Tessella 하네스 활성화` 문구가 들어오면 켜진 것이다(SessionStart hook 산출물). 터미널에서는 아래 statusLine 에 `[opus · xhigh] | git:main | Tessella 하네스` 도 보이지만, 데스크탑 앱은 커스텀 statusLine 을 표시하지 않는다
 2. **`/harness-status`** → 모델/effort, 서브에이전트 6명, 오늘 세션 파일, dirty tree, hook 에러를 한눈에 확인
 3. **자연어로 작업 요청** — 필요하면 서브에이전트(explorer, planner 등)에 위임된다. 리뷰·감사·릴리즈·설계비교·버그헌트 같은 큰 작업은 `/release-review` 처럼 워크플로우를 직접 호출
 4. **마무리할 때 `/wrap-up`** → 문서 동기화 + 세션 요약을 `docs/sessions/YYYY-MM-DD.md` 에 기록
@@ -37,9 +37,9 @@ Tessel 작업을 위한 Claude Code 하네스 구성 레퍼런스다. **KoEnVue 
 | 언어 | 대화·문서 한국어 | 사용자 선호 |
 | 히스토리 | `docs/sessions/YYYY-MM-DD.md` | 다른 장비에서 사람·Claude 모두 읽기 쉬움 |
 | .claude/ git | settings·agents·skills·workflows·hooks·memory 추적 | 장비 간 하네스 공유 |
-| CLAUDE.md | ≤60 줄 | InstructionsLoaded hook 이 경고. 값은 `_common.ps1` 의 `$ClaudeMdLineLimit` (KoEnVue 는 30 — Tessel 은 포터블 규칙·구현 원칙을 CLAUDE.md 에 직접 둬서 넉넉히) |
+| CLAUDE.md | ≤60 줄 | InstructionsLoaded hook 이 경고. 값은 `_common.ps1` 의 `$ClaudeMdLineLimit` (KoEnVue 는 30 — Tessella 는 포터블 규칙·구현 원칙을 CLAUDE.md 에 직접 둬서 넉넉히) |
 
-**용어 구분**: KoEnVue 의 P1–P6 은 규칙이지만, **Tessel 의 P1~P6 은 개발 단계**(docs/roadmap.md)다. Tessel 의 규칙은 **포터블 절대 규칙 1~6**(CLAUDE.md)이고, hook·에이전트·워크플로우 문구는 모두 이 구분을 따른다.
+**용어 구분**: KoEnVue 의 P1–P6 은 규칙이지만, **Tessella 의 P1~P6 은 개발 단계**(docs/roadmap.md)다. Tessella 의 규칙은 **포터블 절대 규칙 1~6**(CLAUDE.md)이고, hook·에이전트·워크플로우 문구는 모두 이 구분을 따른다.
 
 ## 2. 파일 구조
 
@@ -142,7 +142,7 @@ hook 이벤트 5개 + statusLine = pwsh 스크립트 6개. 모든 hook 은 `Invo
 3. **doc-sync 리마인더** — 변경 파일을 `Get-DocSyncReminders` 에 넣어 동기화 대상 문서 산출 (§5)
 4. 워크플로우 `.js` 가 바뀌었으면 phase drift + 문법 검사
 5. **auto-push** — 미푸시 커밋이 있으면 `git push`
-6. `docs/sessions/YYYY-MM-DD.md` 끝에 `## [HH:MM] turn` 블록 append (named mutex `Tessel-session-md` 로 직렬화)
+6. `docs/sessions/YYYY-MM-DD.md` 끝에 `## [HH:MM] turn` 블록 append (named mutex `Tessella-session-md` 로 직렬화)
 7. 리마인더·경고·push 실패를 `additionalContext` 로 내보내되, `stop_hook_active` 이거나 직전과 같은 내용이면 보내지 않는다 — Stop 의 additionalContext 는 모델을 그 자리에서 다시 깨우므로, 같은 문구를 반복하면 빈 턴이 이어진다(KoEnVue 실측). 판정은 `.claude/state/stop-last.json`
 
 ### `SessionEnd` → `session-end.ps1`
@@ -165,8 +165,8 @@ hook 이벤트 5개 + statusLine = pwsh 스크립트 6개. 모든 hook 은 `Invo
 | `NuGet.config` | docs/portable-design.md (외부 피드 추가면 `/security-review` 필수) |
 | `tests/` | docs/portable-design.md (§12 검증 체크리스트) |
 | `spikes/` | spikes/README.md, docs/portable-design.md (§11 결정 근거) |
-| `src/Tessel/Core/` | docs/portable-design.md, docs/features.md |
-| `src/Tessel/App/` | docs/features.md (해당 기능 ID), docs/roadmap.md (단계 완료 기준) |
+| `src/Tessella/Core/` | docs/portable-design.md, docs/features.md |
+| `src/Tessella/App/` | docs/features.md (해당 기능 ID), docs/roadmap.md (단계 완료 기준) |
 | 그 밖의 `*.cs` | docs/features.md, docs/roadmap.md |
 | `.github/`, `.claude/` | docs/harness.md |
 
@@ -211,7 +211,7 @@ git 이 유일한 연결점이다.
 - **잡힘**: GitHub 토큰(`gh[psouru]_*`), Anthropic/OpenAI 키(`sk-*`), AWS access key(`AKIA*`), Bearer 토큰, Slack 토큰, `api_key=`/`password=`/`secret=`/`token=` 형식(16자 이상)
 - **안 잡힘**: 사람 이름·이메일 같은 개인정보, 16자 미만 토큰, 임의 base64, 형식 없는 비밀, `git add -A` 가 잡은 파일 내용
 
-**Tessel 저장소는 공개(Public)다.** 세션 로그·메모리·wip 커밋이 모두 GitHub 에 공개되므로, 노출되면 안 되는 정보는 Claude Code 세션에 입력하지 않는다. `.gitignore` 의 비밀 파일 패턴(`*.env`, `secrets/`, `credentials*`, `*.pfx` 등)이 우발적 커밋을 막지만 위 한계는 같다.
+**Tessella 저장소는 공개(Public)다.** 세션 로그·메모리·wip 커밋이 모두 GitHub 에 공개되므로, 노출되면 안 되는 정보는 Claude Code 세션에 입력하지 않는다. `.gitignore` 의 비밀 파일 패턴(`*.env`, `secrets/`, `credentials*`, `*.pfx` 등)이 우발적 커밋을 막지만 위 한계는 같다.
 
 ## 10. 알려진 한계
 
@@ -222,14 +222,14 @@ git 이 유일한 연결점이다.
 - SessionEnd 의 wip 커밋은 의미 없는 메시지로 묶인다 — 가능하면 `/wrap-up` 후 종료. SessionEnd 의 push 실패는 다음 SessionStart 의 「최근 hook 에러」로만 보인다
 - SessionEnd 의 「이 세션 파일만」 커밋은 Edit/Write 기록에 기댄다 — Bash/PowerShell 로 한 편집은 빠져 디스크에 남는다(안전한 쪽)
 - historian 자동 호출은 hook 으로 불가능 — `/wrap-up` 이나 메인 세션이 위임
-- **verifier 는 창 조작 동작을 검증하지 못한다** — 도킹·존 스냅·단축키·강제 종료 후 원복·Windows Sandbox 흔적 점검은 사람이 실제 데스크톱에서 확인해야 한다. Tessel.exe 는 전역 입력 훅을 걸므로 서브에이전트가 자동 실행하지 않는다
+- **verifier 는 창 조작 동작을 검증하지 못한다** — 도킹·존 스냅·단축키·강제 종료 후 원복·Windows Sandbox 흔적 점검은 사람이 실제 데스크톱에서 확인해야 한다. Tessella.exe 는 전역 입력 훅을 걸므로 서브에이전트가 자동 실행하지 않는다
 - 적대적 검증은 같은 모델이 같은 코드를 다시 읽는 방식이라 공통 오독은 못 거른다 — 빌드 게이트와 사람의 실행 확인이 보완
 - transcript 발췌는 Claude Code 내부 transcript 형식에 의존 — 버전업으로 깨지면 turn 블록에 `(text 응답 없음 …)` 마커가 반복된다
 - `.claude/state/` 는 git 추적 안 함 — 장비마다 따로 (의도된 동작)
 
 ## 11. PR 분리 시 충돌 회피 정책
 
-Tessel 은 main 직커밋이지만, 여러 PR 이 동시에 열리는 경우를 위해 planner·docs-keeper 가 이 절을 참조한다.
+Tessella 는 main 직커밋이지만, 여러 PR 이 동시에 열리는 경우를 위해 planner·docs-keeper 가 이 절을 참조한다.
 
 **절차**: `gh pr list --state open --json number,title,headRefName,files` 로 열린 PR 의 파일 목록을 보고, 이번 변경 대상과 겹치면 `gh pr diff <N>` 로 변경 영역을 확인한다. 같은 섹션 끝/시작, 같은 목록 블록, 같은 파일 끝 append 는 **인접**이다.
 
@@ -245,14 +245,14 @@ Tessel 은 main 직커밋이지만, 여러 PR 이 동시에 열리는 경우를 
 
 ## 12. 메모리 — C:↔E: 동기화
 
-이 컴퓨터의 C: 드라이브는 보안 정책으로 수시로 2주 전 시점으로 복원된다. 기본 메모리 위치(`C:\Users\<user>\.claude\projects\E--dev-Tessel\memory\`)는 복원될 때마다 사라지므로, `autoMemoryDirectory` 를 **`E:/dev/Tessel/.claude/memory`**(절대경로)로 둬서 런타임이 git 추적 트리에 직접 읽고 쓰게 한다.
+이 컴퓨터의 C: 드라이브는 보안 정책으로 수시로 2주 전 시점으로 복원된다. 기본 메모리 위치(`C:\Users\<user>\.claude\projects\E--dev-Tessella\memory\`)는 복원될 때마다 사라지므로, `autoMemoryDirectory` 를 **`E:/dev/Tessella/.claude/memory`**(절대경로)로 둬서 런타임이 git 추적 트리에 직접 읽고 쓰게 한다.
 
 - **E: = 정본**: 새 메모리는 처음부터 `.claude/memory/` 에 저장된다. 남는 일은 커밋뿐(Stop hook 이 push)
 - **C: = 보험 사본**: SessionStart 의 `Sync-Memory` 가 C: 의 더 새 파일만 E: 로 흡수(mtime 비교 — 복원된 옛 C: 가 최신 E: 를 덮지 못함)하고, E: → C: 로 미러한다. C: 디렉토리가 없으면 만든다
-- 동기화 결과는 세션 시작 컨텍스트에 나온다 — `created`(C: 복원 감지) 경고가 뜨면 함께 표시되는 `C: 경로:` 가 `projects` 바로 아래 `E--dev-Tessel\memory` 인지 확인(건수만으로는 엉뚱한 위치 복사를 알아볼 수 없음)
+- 동기화 결과는 세션 시작 컨텍스트에 나온다 — `created`(C: 복원 감지) 경고가 뜨면 함께 표시되는 `C: 경로:` 가 `projects` 바로 아래 `E--dev-Tessella\memory` 인지 확인(건수만으로는 엉뚱한 위치 복사를 알아볼 수 없음)
 - 실패하면 `❌ 동기화 실패` + `hook-errors.log` 기록
-- `autoMemoryDirectory` 는 리포 절대경로라 **모든 장비에서 리포 경로가 `E:\dev\Tessel` 이어야** C: 미러가 맞는다. 경로가 다른 장비에서는 메모리를 git pull 로만 받는다
-- KoEnVue 에서 가져온 작업 교훈 11개가 들어 있다 — 사례는 KoEnVue 것이지만 Tessel 에도 그대로 적용 ([MEMORY.md](../.claude/memory/MEMORY.md))
+- `autoMemoryDirectory` 는 리포 절대경로라 **모든 장비에서 리포 경로가 `E:\dev\Tessella` 이어야** C: 미러가 맞는다. 경로가 다른 장비에서는 메모리를 git pull 로만 받는다
+- KoEnVue 에서 가져온 작업 교훈 11개가 들어 있다 — 사례는 KoEnVue 것이지만 Tessella 에도 그대로 적용 ([MEMORY.md](../.claude/memory/MEMORY.md))
 
 **⚠️ 메모리는 git 추적 + 공개 저장소 push** — 비밀번호·API 키·토큰, 개인정보, 내부 URL 은 메모리에 저장하지 않는다. `Hide-Secrets` 는 메모리 본문을 마스킹하지 않는다.
 

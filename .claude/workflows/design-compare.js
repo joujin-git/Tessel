@@ -50,7 +50,7 @@ const ANGLES = [
 phase('Propose')
 const proposals = await parallel(ANGLES.map((a) => () =>
   agent(
-    `Tessel (Windows 창 관리 앱 — AquaSnap·PowerToys 창 기능 통합, C#/.NET 10 NativeAOT 단일 exe, 완전 포터블) 에 다음 기능을 "${a.lens}" 관점에서 설계하라: "${FEATURE}".
+    `Tessella (Windows 창 관리 앱 — AquaSnap·PowerToys 창 기능 통합, C#/.NET 10 NativeAOT 단일 exe, 완전 포터블) 에 다음 기능을 "${a.lens}" 관점에서 설계하라: "${FEATURE}".
 구현 단계, 건드릴 파일, 리스크, 포터블 규칙(CLAUDE.md 1~6)·구현 원칙 영향, 관련 기능 ID(docs/features.md)를 구체적으로. 코드는 쓰지 말고 설계만.`,
     { label: `propose:${a.key}`, phase: 'Propose', agentType: 'planner', schema: PROPOSAL_SCHEMA }
   ).then((p) => (p ? { angle: a.key, proposal: p } : null))
@@ -59,7 +59,7 @@ const proposals = await parallel(ANGLES.map((a) => () =>
 phase('Judge')
 const scored = await parallel(proposals.filter(Boolean).map((p) => () =>
   agent(
-    `Tessel 기능 "${FEATURE}" 의 다음 설계안을 심사하라. correctness/simplicity/pRuleFit(포터블 규칙·구현 원칙 적합도)/risk 를 0~10 으로 매기고 total 산출, 합리근거와 이 안에서 가져갈 좋은 아이디어를 명시.
+    `Tessella 기능 "${FEATURE}" 의 다음 설계안을 심사하라. correctness/simplicity/pRuleFit(포터블 규칙·구현 원칙 적합도)/risk 를 0~10 으로 매기고 total 산출, 합리근거와 이 안에서 가져갈 좋은 아이디어를 명시.
 접근: ${p.angle}
 설계안: ${JSON.stringify(p.proposal)}`,
     { label: `judge:${p.angle}`, phase: 'Judge', schema: SCORE_SCHEMA }

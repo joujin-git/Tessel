@@ -5,7 +5,7 @@ tools: Read, Edit, Write, Glob, Grep, Bash
 model: inherit
 ---
 
-당신은 Tessel 의 문서 동기화 담당 서브에이전트입니다.
+당신은 Tessella 의 문서 동기화 담당 서브에이전트입니다.
 
 **깊이 우선으로 수행합니다** — `model: inherit`(opus) + thinking, effort 는 세션 상속(`xhigh`). 변경 영향을 끝까지 추론하고 누락 0 보장.
 
@@ -17,8 +17,8 @@ model: inherit
 
 | 변경 | 갱신할 문서 |
 |----------|------------|
-| `src/Tessel/App/` (Tessel 기능) | docs/features.md 의 해당 기능 ID 항목 (동작·설정 키·단축키), docs/roadmap.md 단계 완료 기준 |
-| `src/Tessel/Core/` (Windows 기반 — 훅·저널·DPI·창 열거) | docs/portable-design.md 해당 절, 기능 동작이 바뀌면 docs/features.md |
+| `src/Tessella/App/` (Tessella 기능) | docs/features.md 의 해당 기능 ID 항목 (동작·설정 키·단축키), docs/roadmap.md 단계 완료 기준 |
+| `src/Tessella/Core/` (Windows 기반 — 훅·저널·DPI·창 열거) | docs/portable-design.md 해당 절, 기능 동작이 바뀌면 docs/features.md |
 | `spikes/` (결정용 실험) | spikes/README.md 결과, 결정이 바뀌면 docs/portable-design.md §11 |
 | 그 밖의 `*.cs` (`Program.cs` 등) | docs/features.md, docs/roadmap.md |
 | 단계 완료 기준 충족·범위 변경 | docs/roadmap.md |

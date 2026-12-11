@@ -29,7 +29,7 @@ allowed-tools: Bash, Read, Edit, Write
 
 ## `docs/sessions/YYYY-MM-DD.md` 쓰기 단일 진실원 규약
 
-같은 파일을 hook + subagent + 메인 세션이 동시에 건드리면 race condition 으로 데이터 손실 가능. hook·subagent 경로는 `_common.ps1` 의 `Add-SessionBlock` 이 named mutex(`Tessel-session-md`)로 직렬화하므로, **남은 실질 위험은 mutex 밖에서 쓰는 메인 세션의 직접 Edit/Write 뿐**. 따라서:
+같은 파일을 hook + subagent + 메인 세션이 동시에 건드리면 race condition 으로 데이터 손실 가능. hook·subagent 경로는 `_common.ps1` 의 `Add-SessionBlock` 이 named mutex(`Tessella-session-md`)로 직렬화하므로, **남은 실질 위험은 mutex 밖에서 쓰는 메인 세션의 직접 Edit/Write 뿐**. 따라서:
 
 | 주체 | 허용된 작업 |
 |------|------------|

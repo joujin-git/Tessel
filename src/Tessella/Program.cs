@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-namespace Tessel;
+namespace Tessella;
 
 /// <summary>
 /// 진입점. 뼈대 단계에서는 실행하자마자 종료한다 — 프로젝트 설정(NativeAOT, manifest, CsWin32)이
@@ -9,7 +9,7 @@ namespace Tessel;
 internal static class Program
 {
     /// <summary>앱 이름. 창 클래스 이름·로그·mutex 이름의 바탕이 된다.</summary>
-    internal const string AppName = "Tessel";
+    internal const string AppName = "Tessella";
 
     [STAThread]
     private static int Main() => 0;
