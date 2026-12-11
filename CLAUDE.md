@@ -1,0 +1,51 @@
+# Tessel
+
+AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And Lock, Workspaces, Grab And Move, Window Hopper)을 하나로 합친 Windows 창 관리 앱이다. **완전 포터블**(설치 없음, 시스템에 흔적 없음)이 최우선 요구사항이다.
+
+## 문서
+
+필요할 때 읽을 것:
+
+- `docs/features.md` — 기능 명세 (기능 ID, 출처, 동작, 입력 충돌 정리)
+- `docs/portable-design.md` — 포터블 요구사항과 Win32 구현 원칙 (자세한 내용)
+- `docs/roadmap.md` — 개발 단계 (P1~P6)와 단계별 완료 기준
+
+기능을 구현하거나 바꿀 때는 해당 기능 ID(예: `DOCK-01`)를 커밋 메시지와 관련 코드 주석에 남긴다.
+
+## 기술 스택 (잠정 — 확정되면 이 절을 갱신)
+
+- C# / .NET 10, NativeAOT 단일 exe (`win-x64`, 필요 시 `win-arm64`)
+- Win32 API는 P/Invoke로 직접 호출 (CsWin32 같은 소스 생성기 사용 가능)
+- WinForms·WPF는 NativeAOT 호환이 보장되지 않으므로 쓰지 않는다. 존 오버레이, 레이아웃 에디터, 설정 창은 Win32(+Direct2D)로 직접 구현한다
+- 빌드와 동작 테스트는 Windows에서만 한다. NativeAOT는 다른 OS용 크로스 컴파일을 지원하지 않고, 창 훅은 실제 데스크톱이 있어야 테스트할 수 있다
+
+## 포터블 절대 규칙
+
+1. 설치 과정이 없다. exe 하나와 exe 옆 폴더만 쓴다.
+2. 설정·로그·상태 파일은 exe 기준 상대 경로에만 둔다 (`config\`, `logs\`, `state\`). `%APPDATA%`, `%LOCALAPPDATA%`, `%ProgramData%`에 쓰지 않는다.
+3. exe 폴더에 쓰기 권한이 없으면 경고하고 읽기 전용으로 동작한다. 다른 위치로 조용히 대체하지 않는다.
+4. 레지스트리·작업 스케줄러·시스템 설정은 기본적으로 건드리지 않는다. 사용자가 명시적으로 켠 옵션만 예외이며, 이때는 이전 값을 저장해 두고 옵션을 끌 때와 앱을 종료할 때 원래대로 돌린다. 이런 변경은 모두 "흔적 제거" 메뉴로 한 번에 되돌릴 수 있어야 한다.
+5. 서비스, 드라이버, 셸 확장, DLL 인젝션을 쓰지 않는다. 전역 감시는 out-of-context `SetWinEventHook`과 `WH_MOUSE_LL` / `WH_KEYBOARD_LL`만 쓴다.
+6. 다른 프로세스의 창 상태를 바꾸는 기능(투명도, topmost, 부모 변경, 트레이로 숨기기 등)은 바꾸기 전에 원래 상태를 `state\journal.json`에 기록한다. 정상 종료할 때, 그리고 비정상 종료 후 다시 실행할 때 저널을 보고 원래대로 돌린다.
+
+## 구현 원칙
+
+- LL 훅 콜백에서는 이벤트를 큐에 넣고 즉시 반환한다. 실제 처리는 별도 스레드에서 한다. 콜백이 오래 걸리면 Windows가 훅을 건너뛰거나 해제할 수 있다.
+- 프로세스는 Per-Monitor V2 DPI 인식으로 선언한다. 창 좌표는 `DwmGetWindowAttribute(DWMWA_EXTENDED_FRAME_BOUNDS)` 기준으로 계산해 Windows 10/11의 보이지 않는 리사이즈 테두리를 보정한다.
+- Win+방향키처럼 셸이 먼저 잡는 조합은 `RegisterHotKey` 대신 LL 키보드 훅에서 처리한다.
+- 창 프레임 클릭 영역은 LL 마우스 훅에서 대상 창에 `SendMessageTimeout(WM_NCHITTEST)`로 물어 판정한다. 응답 없는 창에 막히지 않도록 반드시 타임아웃을 둔다.
+- 관리자 권한 창(UIPI 대상)은 일반 권한으로 제어할 수 없다. 감지해서 건너뛰고 UI에 표시한다. `uiAccess=true`는 코드 서명과 보호 폴더 설치가 필요해 포터블과 양립할 수 없으므로 쓰지 않는다. 대신 "관리자로 다시 시작" 옵션을 둔다.
+- 가상 데스크톱 관련 비공개 COM 인터페이스는 Windows 빌드마다 바뀐다. 실패해도 앱 전체가 죽지 않게 격리한다.
+- 단일 인스턴스(named mutex)로 실행한다. 설정 파일이 바뀌면 다시 읽어 즉시 반영한다.
+- 입력 충돌(같은 단축키가 AquaSnap과 PowerToys에서 다른 동작을 하는 경우)은 `docs/features.md` 10절의 방침을 따른다.
+
+## 검증
+
+- 포터블 여부는 Windows Sandbox에서 확인한다. 실행 전후로 레지스트리, AppData, 예약 작업에 흔적이 없어야 한다.
+- 창 상태를 바꾸는 기능은 앱을 강제 종료한 뒤 다시 실행했을 때 원래대로 돌아오는지 테스트한다.
+- 멀티 모니터, 혼합 DPI, 관리자 권한 창을 테스트 시나리오에 포함한다.
+- 자세한 체크리스트는 `docs/portable-design.md` 12절.
+
+## 빌드 (프로젝트 생성 후 갱신)
+
+- 게시 예: `dotnet publish -c Release -r win-x64 -p:PublishAot=true`

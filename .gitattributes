@@ -1,0 +1,22 @@
+# 줄 끝: 저장소에는 LF로 저장하고, 체크아웃 시 각 환경의 설정(core.autocrlf)을 따른다
+* text=auto
+
+# Windows 도구가 CRLF를 기대하는 파일
+*.sln   text eol=crlf
+*.slnx  text eol=crlf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# 셸 스크립트는 항상 LF
+*.sh    text eol=lf
+
+# 바이너리
+*.ico   binary
+*.png   binary
+*.jpg   binary
+*.gif   binary
+*.cur   binary
+*.ani   binary
+*.dll   binary
+*.exe   binary
+*.pdb   binary
