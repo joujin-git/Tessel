@@ -13,11 +13,12 @@ AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And L
 
 기능을 구현하거나 바꿀 때는 해당 기능 ID(예: `DOCK-01`)를 커밋 메시지와 관련 코드 주석에 남긴다.
 
-## 기술 스택 (잠정 — 확정되면 이 절을 갱신)
+## 기술 스택 (2026-12-11 확정 — 근거는 `docs/portable-design.md` 11절)
 
-- C# / .NET 10, NativeAOT 단일 exe (`win-x64`, 필요 시 `win-arm64`)
-- Win32 API는 P/Invoke로 직접 호출 (CsWin32 같은 소스 생성기 사용 가능)
-- WinForms·WPF는 NativeAOT 호환이 보장되지 않으므로 쓰지 않는다. 존 오버레이, 레이아웃 에디터, 설정 창은 Win32(+Direct2D)로 직접 구현한다
+- C# / .NET 10, NativeAOT 단일 exe, `win-x64`만. 대상 OS는 Windows 11. 폴더는 `src/Tessel/`(앱)·`tests/Tessel.Tests/`(xUnit)
+- Win32 API 선언은 CsWin32로 생성한다(AOT 모드). exe에 들어가는 외부 NuGet 패키지는 0개 — 빌드 전용 도구와 테스트 도구만 허용한다
+- WinForms·WPF는 쓰지 않는다. 설정 창은 Win32 표준 컨트롤로, 존 오버레이·레이아웃 에디터는 Direct2D 또는 GDI로 그린다. 둘 중 무엇을 쓸지는 P1의 흔적 실험 결과로 정한다
+- 화면 문구는 한국어·영어(자동/선택), 로그와 설정 키는 영어. 버전은 네 자리(`0.1.0.0`). 라이선스는 GPL-3.0-or-later
 - 빌드와 동작 테스트는 Windows에서만 한다. NativeAOT는 다른 OS용 크로스 컴파일을 지원하지 않고, 창 훅은 실제 데스크톱이 있어야 테스트할 수 있다
 
 ## 포터블 절대 규칙
@@ -42,7 +43,7 @@ AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And L
 
 ## 검증
 
-- 포터블 여부는 Windows Sandbox에서 확인한다. 실행 전후로 레지스트리, AppData, 예약 작업에 흔적이 없어야 한다.
+- 포터블 여부는 Windows Sandbox에서 실행 전후를 비교해 확인한다. Tessel이 쓰거나 Tessel 때문에 생긴 흔적(레지스트리·AppData·예약 작업·드라이버 캐시)이 없어야 한다. Windows가 모든 프로그램에 남기는 기록은 `docs/portable-design.md` 2절의 예외 목록만 허용한다.
 - 창 상태를 바꾸는 기능은 앱을 강제 종료한 뒤 다시 실행했을 때 원래대로 돌아오는지 테스트한다.
 - 멀티 모니터, 혼합 DPI, 관리자 권한 창을 테스트 시나리오에 포함한다.
 - 자세한 체크리스트는 `docs/portable-design.md` 12절.

@@ -1,5 +1,6 @@
 - [User role — 비개발자 + 바이브 코딩](user_role.md) — 1인 개발자, 용어 풀이 곁들이기, 결정 효과 구체적으로.
 - [Harness design](feedback_harness_design.md) — KoEnVue 하네스를 이어받음: Opus·fastMode false·effort 항상 xhigh·큰 작업만 워크플로우·main 직커밋·Co-Authored-By 없음. Tessel 차이: defaultMode 미설정, P1~P6=개발 단계(규칙은 포터블 규칙 1~6), CLAUDE.md 60줄.
+- [인터뷰 적극 사용](feedback-interview-actively.md) — 결정이 조금이라도 필요하면 AskUserQuestion 으로 묻기. 선택지마다 결과·권장안, 근거는 먼저 확인.
 - [Workflow rules](feedback_workflow_rules.md) — 빌드 = debug + release publish 항상 둘 다, 커밋 = `git push` 까지 (Stop hook 이 턴 끝 자동 push). 저장소는 공개.
 
 아래는 KoEnVue 에서 얻은 작업 교훈 — 사례는 KoEnVue 것이지만 Tessel 에도 그대로 적용한다.

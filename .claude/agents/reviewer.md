@@ -53,6 +53,11 @@ git grep -nE "\bSendMessage(W|A)?\(" -- '*.cs'   # 다른 프로세스 창 대�
 git grep -nE "uiAccess=\"true\"|requireAdministrator" -- '*.manifest'   # 0
 git grep -nE "PerMonitorV2|SetProcessDpiAwarenessContext" -- '*.manifest' '*.cs'   # 1+ — Per-Monitor V2 선언
 git grep -nE "<Use(WindowsForms|WPF)>\s*true" -- '*.csproj'   # 0 — NativeAOT 호환 문제로 금지
+
+# 기술 스택 (CLAUDE.md 「기술 스택」, portable-design §11)
+git grep -n "PackageReference" -- 'src/*.csproj' 'Directory.Build.*'   # Microsoft.Windows.CsWin32 하나만, PrivateAssets="all" — exe 에 들어가는 외부 패키지 0개
+git grep -nE "<DisableRuntimeMarshalling>\s*true|<CsWin32RunAsBuildTask>\s*true" -- 'src/*.csproj' 'Directory.Build.*'   # 2 — CsWin32 AOT 모드
+git ls-files 'src/*.cs' 'tests/*.cs' | xargs -r grep -L "SPDX-License-Identifier: GPL-3.0-or-later"   # 0 — 모든 소스 파일 첫 줄에 라이선스 표기
 ```
 
 grep 으로 못 잡는 원칙은 §3 정성 검사에서 봅니다.
