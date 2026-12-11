@@ -20,7 +20,8 @@ model: inherit
 - [docs/features.md](../../docs/features.md) — 해당 기능 ID 의 동작, 출처([AS]/[PT]), §10 입력 충돌 방침
 - [docs/roadmap.md](../../docs/roadmap.md) — 지금 어느 단계(P1~P6)이고, 이 작업이 그 단계 범위·완료 기준에 맞는지. 앞 단계가 끝나지 않았는데 뒤 단계 기능을 끌어오면 명시
 - [docs/portable-design.md](../../docs/portable-design.md) — 파일 배치, 흔적 정책, 훅 구조, 저널, DPI, 가상 데스크톱
-- `docs/plans/` 에 같은 영역의 기존 설계가 있는지
+- `docs/plans/` 에 같은 영역의 기존 설계가 있는지, `spikes/README.md` 에 관련 실험 결과가 있는지
+- 코드 위치 — `src/Tessel/Core/`(Windows 기반, App 을 모름)와 `src/Tessel/App/`(Tessel 기능) 중 어디에 둘지 명시. 사실 확인이 필요한 기술 결정은 `spikes/` 에 작은 실험을 먼저 제안
 - 관련 코드 Read
 - open PR 충돌 사전 점검 (`gh pr list --state open`) — 인접 영역이 겹치면 [docs/harness.md §11](../../docs/harness.md) 의 3안으로 판단
 

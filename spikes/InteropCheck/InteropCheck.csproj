@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 실험: CsWin32 AOT 모드로 만든 선언이 NativeAOT exe 에서 동작하는가 (일반 함수 + COM).
+       AOT·CsWin32 설정은 src/Tessel/Tessel.csproj 와 같게 둔다 — 그래야 결과가 앱에 그대로 적용된다. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishAot>true</PublishAot>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <CsWin32RunAsBuildTask>true</CsWin32RunAsBuildTask>
+    <DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
+    <!-- CA1416(Windows 버전 경고) 끔 — 대상은 Windows 11 인데 net10.0-windows 의 기본 최소 OS 는 Windows 7 이라
+         CsWin32 가 붙인 버전 표시마다 경고가 난다. 최소 OS 만 올리면 NETSDK1135 로 막히고, 대상 프레임워크에 Windows
+         버전을 적으면 Windows 런타임 연동 코드가 exe 에 들어가 커진다(실험 1.8MB→3.5MB). 2026-12-11 결정 —
+         Windows 11(10.0.22000)보다 새 API 는 reviewer 가 생성 코드의 SupportedOSPlatform 으로 확인한다. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.371" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

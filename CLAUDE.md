@@ -17,7 +17,7 @@ AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And L
 
 - C# / .NET 10, NativeAOT 단일 exe, `win-x64`만. 대상 OS는 Windows 11. 폴더는 `src/Tessel/`(앱)·`tests/Tessel.Tests/`(xUnit)
 - Win32 API 선언은 CsWin32로 생성한다(AOT 모드). exe에 들어가는 외부 NuGet 패키지는 0개 — 빌드 전용 도구와 테스트 도구만 허용한다
-- WinForms·WPF는 쓰지 않는다. 설정 창은 Win32 표준 컨트롤로, 존 오버레이·레이아웃 에디터는 Direct2D 또는 GDI로 그린다. 둘 중 무엇을 쓸지는 P1의 흔적 실험 결과로 정한다
+- WinForms·WPF는 쓰지 않는다. 설정 창은 Win32 표준 컨트롤로, 존 오버레이·레이아웃 에디터는 Direct2D(그래픽 카드 사용)로 그린다. 글자·효과를 넣을 때는 `spikes/D2DTrace`로 흔적을 다시 잰다
 - 화면 문구는 한국어·영어(자동/선택), 로그와 설정 키는 영어. 버전은 네 자리(`0.1.0.0`). 라이선스는 GPL-3.0-or-later
 - 빌드와 동작 테스트는 Windows에서만 한다. NativeAOT는 다른 OS용 크로스 컴파일을 지원하지 않고, 창 훅은 실제 데스크톱이 있어야 테스트할 수 있다
 
@@ -48,9 +48,10 @@ AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And L
 - 멀티 모니터, 혼합 DPI, 관리자 권한 창을 테스트 시나리오에 포함한다.
 - 자세한 체크리스트는 `docs/portable-design.md` 12절.
 
-## 빌드 (프로젝트 생성 후 갱신)
+## 빌드
 
-- 게시 예: `dotnet publish -c Release -r win-x64 -p:PublishAot=true`
+- `dotnet build Tessel.slnx` → `dotnet publish src/Tessel/Tessel.csproj -c Release -r win-x64` (exe: `src/Tessel/bin/Release/net10.0-windows/win-x64/publish/Tessel.exe`)
+- 테스트는 csproj 경로를 적는다: `dotnet test tests/Tessel.Tests/Tessel.Tests.csproj`. 결정용 실험 프로그램은 `spikes/`(솔루션 밖)
 
 ## 작업 흐름
 

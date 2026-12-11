@@ -164,10 +164,13 @@ hook 이벤트 5개 + statusLine = pwsh 스크립트 6개. 모든 hook 은 `Invo
 | `Directory.Build.props/targets` | CLAUDE.md, docs/portable-design.md |
 | `NuGet.config` | docs/portable-design.md (외부 피드 추가면 `/security-review` 필수) |
 | `tests/` | docs/portable-design.md (§12 검증 체크리스트) |
-| `*.cs` | docs/features.md (해당 기능 ID), docs/roadmap.md (단계 완료 기준) |
+| `spikes/` | spikes/README.md, docs/portable-design.md (§11 결정 근거) |
+| `src/Tessel/Core/` | docs/portable-design.md, docs/features.md |
+| `src/Tessel/App/` | docs/features.md (해당 기능 ID), docs/roadmap.md (단계 완료 기준) |
+| 그 밖의 `*.cs` | docs/features.md, docs/roadmap.md |
 | `.github/`, `.claude/` | docs/harness.md |
 
-**코드 폴더 구조가 정해지면** 폴더별 규칙(예: 훅 폴더 → portable-design §3, 저널 → §5)을 `*.cs` 규칙 **위에** 추가하고, docs-keeper 의 매핑 표도 같이 고친다. `CHANGELOG.md` 가 생기면 사용자 가시 변경을 `## [Unreleased]` 에 추가한다.
+폴더별 규칙은 `*.cs` 규칙 **위에** 둔다(첫 매치 우선). 규칙을 바꾸면 docs-keeper 의 매핑 표도 같이 고친다. `CHANGELOG.md` 가 생기면 사용자 가시 변경을 `## [Unreleased]` 에 추가한다.
 
 ## 6. 슬래시 커맨드
 

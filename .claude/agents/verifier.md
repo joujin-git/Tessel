@@ -17,43 +17,39 @@ model: sonnet
 
 ## 작업 흐름
 
-### 0. 프로젝트 파일 찾기
-```bash
-git ls-files '*.sln' '*.slnx' '*.csproj'
-```
-- csproj 가 하나도 없으면 "프로젝트 생성 전 — 빌드 해당없음" 으로 보고하고 끝냅니다
-- 솔루션이 있으면 솔루션 기준, 없으면 앱 csproj(테스트 아닌 것)를 명시해 빌드
+### 0. 프로젝트 구성
+- 솔루션 `Tessel.slnx` = 앱 `src/Tessel/Tessel.csproj` + 테스트 `tests/Tessel.Tests/Tessel.Tests.csproj`
+- `spikes/` 는 결정용 실험이라 솔루션 밖 — 이번 변경이 `spikes/` 를 건드렸을 때만 그 csproj 를 따로 빌드
+- 구성이 바뀌었으면(`git ls-files '*.slnx' '*.csproj'`) 위 경로 대신 실제 경로를 쓰고 보고에 적는다
 
 ### 1. Debug 빌드 (필수)
 ```bash
-dotnet build
+dotnet build Tessel.slnx
 ```
 실패 시 첫 3개 에러를 그대로 캡처해 보고. 성공 시 다음으로 — **건너뛰지 않습니다**.
 
 ### 2. Release publish (NativeAOT) (필수)
 ```bash
-dotnet publish -c Release -r win-x64
+dotnet publish src/Tessel/Tessel.csproj -c Release -r win-x64
 ```
-- csproj 에 `PublishAot` 가 없으면 `-p:PublishAot=true` 를 붙이고, 그 사실을 보고(CLAUDE.md 「빌드」 절 갱신 필요 신호)
 - 시간이 오래 걸림 (~1~3분) — 완료 대기
 - 실패 시 첫 3개 에러 캡처. AOT/트리밍 경고(IL2xxx, IL3xxx)도 개수와 첫 3개를 보고
-- 산출물 위치 확인: `bin/Release/net10.0*/win-x64/publish/` 아래 exe
+- 산출물 위치: `src/Tessel/bin/Release/net10.0-windows/win-x64/publish/Tessel.exe`
 - 크기 보고: `stat -c%s <exe>`
 - **포터블 확인**: publish 폴더에 exe 외 실행에 필요한 파일(dll 등)이 있으면 보고 — 단일 exe 가 목표 (`.pdb` 는 무관)
 - **이 단계는 절대 생략 금지** — 메인 세션이 "debug 빌드만 됐어요" 라고 해도 release publish 까지 실행
 
 ### 3. 단위 테스트 (있으면)
 ```bash
-git ls-files 'tests/*.csproj'
-dotnet test tests/<이름>/<이름>.csproj
+dotnet test tests/Tessel.Tests/Tessel.Tests.csproj
 ```
-- **csproj 경로 명시 필수** — 루트에서 bare `dotnet test` 는 앱 csproj 를 잡아 "0개 실행·exit 0" 착시가 날 수 있음
-- 테스트 프로젝트가 없으면 "해당없음"
+- **csproj 경로 명시 필수** — 경로 없이 `dotnet test` 하면 엉뚱한 프로젝트를 잡아 "0개 실행·exit 0" 착시가 날 수 있음
+- 통과 수가 0 이면 실패로 보고 (테스트가 실제로 돌지 않은 것)
 - 실패 시 첫 3개 케이스 보고
 
 ### 4. SHA256 (release publish 성공 시)
 ```bash
-sha256sum <publish 폴더>/Tessel.exe
+sha256sum src/Tessel/bin/Release/net10.0-windows/win-x64/publish/Tessel.exe
 ```
 
 ### 5. 출력 형식

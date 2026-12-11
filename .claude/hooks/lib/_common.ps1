@@ -323,7 +323,7 @@ function Invoke-Push {
 # 구 post-edit-doc-sync.ps1(매 Edit/Write PostToolUse, 콜드스타트 ~245ms/편집)의 매핑을 여기로
 # 단일화(P4) — stop-record 가 턴 끝에 dirty 파일을 한 번에 통과시켜 리마인더를 만든다.
 # 더 구체적인 패턴(app.manifest·csproj)이 일반형(*.cs)보다 앞서야 한다 — 첫 매치 우선.
-# Tessel 코드 폴더 구조가 정해지면 폴더별 규칙을 이 위에 추가한다(docs/harness.md §5).
+# 폴더별 규칙(src/Tessel/Core·App, spikes)은 *.cs 규칙보다 위에 둔다(docs/harness.md §5).
 # 반환: @( @{ Docs=[]; Reason=''; Sample='' } ) — Docs 조합별 1건(dedup).
 function Get-DocSyncReminders {
     param([string[]]$Files)
@@ -334,6 +334,9 @@ function Get-DocSyncReminders {
         @{ Pattern = '(^|/)Directory\.Build\.(props|targets)$'; Docs = @('CLAUDE.md', 'docs/portable-design.md'); Reason = '빌드 공통 설정 변경 (CLAUDE.md 「빌드」 절)' }
         @{ Pattern = '(^|/)NuGet\.config$'; Docs = @('docs/portable-design.md'); Reason = 'NuGet 소스 변경. 외부 피드 추가면 /security-review 필수.' }
         @{ Pattern = '^tests/'; Docs = @('docs/portable-design.md'); Reason = '테스트 변경 — portable-design §12 검증 체크리스트와 맞는지 확인' }
+        @{ Pattern = '^spikes/'; Docs = @('spikes/README.md', 'docs/portable-design.md'); Reason = '결정용 실험 변경 — 결과를 spikes/README.md 에 남기고, 결정이 바뀌면 portable-design §11 도' }
+        @{ Pattern = '^src/Tessel/Core/'; Docs = @('docs/portable-design.md', 'docs/features.md'); Reason = 'Core 변경 (Windows 기반 — 훅·저널·DPI·창 열거). 포터블 규칙·구현 원칙 서술(portable-design)과 기능 동작(features)이 맞는지 확인. Core 는 App 을 참조하지 않는다.' }
+        @{ Pattern = '^src/Tessel/App/'; Docs = @('docs/features.md', 'docs/roadmap.md'); Reason = 'App 변경 (Tessel 기능) — 해당 기능 ID 항목(features)과 단계 완료 기준(roadmap)을 갱신.' }
         @{ Pattern = '\.cs$'; Docs = @('docs/features.md', 'docs/roadmap.md'); Reason = '코드 변경 — 기능 동작이 바뀌었으면 features.md 의 해당 기능 ID 항목, 단계 완료 기준을 채웠으면 roadmap.md 를 갱신. 포터블 규칙(CLAUDE.md 1~6)을 건드리면 portable-design.md 도.' }
         @{ Pattern = '^\.github/'; Docs = @('docs/harness.md'); Reason = 'CI 변경' }
         @{ Pattern = '^\.claude/'; Docs = @('docs/harness.md'); Reason = '하네스 설정 변경' }

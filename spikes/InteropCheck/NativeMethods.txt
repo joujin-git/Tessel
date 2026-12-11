@@ -1,0 +1,11 @@
+FindWindow
+GetWindowRect
+DwmGetWindowAttribute
+DWMWINDOWATTRIBUTE
+GetDpiForWindow
+CoInitializeEx
+CoCreateInstance
+IVirtualDesktopManager
+VirtualDesktopManager
+GetForegroundWindow
+RPC_E_CHANGED_MODE

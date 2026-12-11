@@ -27,37 +27,45 @@ model: inherit
 
 **매치 = 위반이 아닙니다.** 각 매치의 맥락을 읽어 판정하세요. 우측 주석이 기대값입니다.
 
+`--untracked` 는 빼지 마세요 — 리뷰는 보통 커밋 전에 돌리는데, 이 옵션이 없으면 `git grep` 은 아직 커밋하지 않은 새 파일을 건너뛰어 그 안의 위반을 놓칩니다(2026-12-11 뼈대 점검 중 확인).
+
 ```bash
 # 규칙 1·2 — 경로는 exe 기준(AppContext.BaseDirectory / Environment.ProcessPath)만
-git grep -nE "SpecialFolder\.(ApplicationData|LocalApplicationData|CommonApplicationData)" -- '*.cs'   # 0
-git grep -nE "%(APPDATA|LOCALAPPDATA|PROGRAMDATA)%|GetEnvironmentVariable\(\"(APPDATA|LOCALAPPDATA|ProgramData)\"" -- '*.cs'   # 0
-git grep -nE "Path\.GetTempPath|GetTempFileName" -- '*.cs'   # 0 — 임시 파일도 흔적
-git grep -nE "Assembly\.(GetExecutingAssembly|GetEntryAssembly)\(\)\.Location" -- '*.cs'   # 0 — NativeAOT 단일 exe 에서 빈 문자열
-git grep -nE "Environment\.CurrentDirectory|Directory\.GetCurrentDirectory" -- '*.cs'   # 맥락 — 설정·로그 경로 기준이면 위반
+git grep --untracked -nE "SpecialFolder\.(ApplicationData|LocalApplicationData|CommonApplicationData)" -- '*.cs'   # 0
+git grep --untracked -nE "%(APPDATA|LOCALAPPDATA|PROGRAMDATA)%|GetEnvironmentVariable\(\"(APPDATA|LOCALAPPDATA|ProgramData)\"" -- '*.cs'   # 0
+git grep --untracked -nE "Path\.GetTempPath|GetTempFileName" -- '*.cs'   # 0 — 임시 파일도 흔적
+git grep --untracked -nE "Assembly\.(GetExecutingAssembly|GetEntryAssembly)\(\)\.Location" -- '*.cs'   # 0 — NativeAOT 단일 exe 에서 빈 문자열
+git grep --untracked -nE "Environment\.CurrentDirectory|Directory\.GetCurrentDirectory" -- '*.cs'   # 맥락 — 설정·로그 경로 기준이면 위반
 
 # 규칙 4 — 레지스트리·작업 스케줄러·시스템 설정 (사용자 opt-in + 이전 값 저장 + 원복 + 「흔적 제거」 등록일 때만 허용)
-git grep -nE "Microsoft\.Win32\.Registry|Registry\.(CurrentUser|LocalMachine)|Reg(CreateKey|SetValue|OpenKey|DeleteKey)" -- '*.cs'   # 0 (예외는 위 조건 확인)
-git grep -nE "schtasks|ITaskService|TaskScheduler" -- '*.cs'   # 관리자 자동 시작 opt-in 경로에만
-git grep -nE "SystemParametersInfo" -- '*.cs'   # SPI_SET* 은 이전 값 저장·원복 필수. SPIF_UPDATEINIFILE 은 영구 기록이라 특히 주의
+git grep --untracked -nE "Microsoft\.Win32\.Registry|Registry\.(CurrentUser|LocalMachine)|Reg(CreateKey|SetValue|OpenKey|DeleteKey)" -- '*.cs'   # 0 (예외는 위 조건 확인)
+git grep --untracked -nE "schtasks|ITaskService|TaskScheduler" -- '*.cs'   # 관리자 자동 시작 opt-in 경로에만
+git grep --untracked -nE "SystemParametersInfo" -- '*.cs'   # SPI_SET* 은 이전 값 저장·원복 필수. SPIF_UPDATEINIFILE 은 영구 기록이라 특히 주의
 
 # 규칙 5 — 서비스·드라이버·셸 확장·DLL 인젝션 금지. 훅은 WH_MOUSE_LL / WH_KEYBOARD_LL + out-of-context WinEvent 만
-git grep -nE "WH_(CALLWNDPROC|CALLWNDPROCRET|GETMESSAGE|CBT|MOUSE|KEYBOARD|SHELL|MSGFILTER|SYSMSGFILTER|DEBUG|FOREGROUNDIDLE|JOURNALRECORD|JOURNALPLAYBACK)\b" -- '*.cs'   # 0
-git grep -nE "WINEVENT_INCONTEXT|CreateRemoteThread|WriteProcessMemory|VirtualAllocEx" -- '*.cs'   # 0
-git grep -nE "ServiceBase|CreateService" -- '*.cs'   # 0
+git grep --untracked -nE "WH_(CALLWNDPROC|CALLWNDPROCRET|GETMESSAGE|CBT|MOUSE|KEYBOARD|SHELL|MSGFILTER|SYSMSGFILTER|DEBUG|FOREGROUNDIDLE|JOURNALRECORD|JOURNALPLAYBACK)\b" -- '*.cs'   # 0
+git grep --untracked -nE "WINEVENT_INCONTEXT|CreateRemoteThread|WriteProcessMemory|VirtualAllocEx" -- '*.cs'   # 0
+git grep --untracked -nE "ServiceBase|CreateService" -- '*.cs'   # 0
 
 # 규칙 6 — 다른 프로세스 창 상태 변경은 바꾸기 전에 state\journal.json 기록
-git grep -nE "SetWindowPos|SetLayeredWindowAttributes|SetWindowLong(Ptr)?|SetParent|ShowWindow|SetWindowDisplayAffinity" -- '*.cs'   # 맥락 — 대상이 다른 프로세스 창이고 topmost·투명도·부모·숨김을 바꾸면 직전에 저널 기록이 있어야 함
+git grep --untracked -nE "SetWindowPos|SetLayeredWindowAttributes|SetWindowLong(Ptr)?|SetParent|ShowWindow|SetWindowDisplayAffinity" -- '*.cs'   # 맥락 — 대상이 다른 프로세스 창이고 topmost·투명도·부모·숨김을 바꾸면 직전에 저널 기록이 있어야 함
 
 # 구현 원칙
-git grep -nE "\bSendMessage(W|A)?\(" -- '*.cs'   # 다른 프로세스 창 대상이면 0 — SendMessageTimeout 사용
-git grep -nE "uiAccess=\"true\"|requireAdministrator" -- '*.manifest'   # 0
-git grep -nE "PerMonitorV2|SetProcessDpiAwarenessContext" -- '*.manifest' '*.cs'   # 1+ — Per-Monitor V2 선언
-git grep -nE "<Use(WindowsForms|WPF)>\s*true" -- '*.csproj'   # 0 — NativeAOT 호환 문제로 금지
+git grep --untracked -nE "\bSendMessage(W|A)?\(" -- '*.cs'   # 다른 프로세스 창 대상이면 0 — SendMessageTimeout 사용
+git grep --untracked -nE "uiAccess=\"true\"|requireAdministrator" -- '*.manifest'   # 0
+git grep --untracked -nE "PerMonitorV2|SetProcessDpiAwarenessContext" -- '*.manifest' '*.cs'   # 1+ — Per-Monitor V2 선언
+git grep --untracked -nE "<Use(WindowsForms|WPF)>\s*true" -- '*.csproj'   # 0 — NativeAOT 호환 문제로 금지
 
 # 기술 스택 (CLAUDE.md 「기술 스택」, portable-design §11)
-git grep -n "PackageReference" -- 'src/*.csproj' 'Directory.Build.*'   # Microsoft.Windows.CsWin32 하나만, PrivateAssets="all" — exe 에 들어가는 외부 패키지 0개
-git grep -nE "<DisableRuntimeMarshalling>\s*true|<CsWin32RunAsBuildTask>\s*true" -- 'src/*.csproj' 'Directory.Build.*'   # 2 — CsWin32 AOT 모드
-git ls-files 'src/*.cs' 'tests/*.cs' | xargs -r grep -L "SPDX-License-Identifier: GPL-3.0-or-later"   # 0 — 모든 소스 파일 첫 줄에 라이선스 표기
+git grep --untracked -n "PackageReference" -- 'src/*.csproj' 'Directory.Build.*'   # Microsoft.Windows.CsWin32 하나만, PrivateAssets="all" — exe 에 들어가는 외부 패키지 0개
+git grep --untracked -nE "<DisableRuntimeMarshalling>\s*true|<CsWin32RunAsBuildTask>\s*true" -- 'src/*.csproj' 'Directory.Build.*'   # 2 — CsWin32 AOT 모드
+git ls-files --cached --others --exclude-standard 'src/*.cs' 'tests/*.cs' 'spikes/*.cs' | xargs -r grep -L "SPDX-License-Identifier: GPL-3.0-or-later"   # 0 — 모든 소스 파일 첫 줄에 라이선스 표기
+
+# 폴더 층 — Core 는 App 을 모른다 (src/Tessel/Core/README.md)
+git grep --untracked -nE "Tessel\.App\b" -- 'src/Tessel/Core/'   # 0
+
+# 대상 OS 는 Windows 11(10.0.22000). CA1416 은 꺼 두었으므로(portable-design §11) 새 API 의 최소 버전은 생성 코드로 본다 — dotnet build 뒤에 실행
+grep -ohE 'SupportedOSPlatform\("windows10\.0\.[0-9]+"\)' src/Tessel/obj/Debug/net10.0-windows/Generated/CsWin32/*.cs | sort -u   # 10.0.22000 보다 큰 값이 있으면 그 API 를 쓰는 곳을 보고(Windows 11 초기 버전에서 없을 수 있음)
 ```
 
 grep 으로 못 잡는 원칙은 §3 정성 검사에서 봅니다.

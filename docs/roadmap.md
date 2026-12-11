@@ -6,7 +6,7 @@
 
 | 단계 | 범위 | 기능 ID |
 |---|---|---|
-| P1 엔진 | 프로젝트 뼈대(CsWin32 AOT 확인), 그리기 방식 흔적 실험, 창 열거·필터, 훅 기반 구조, DPI·프레임 보정, JSON 설정과 핫 리로드, 트레이, 상태 저널, 단축키 충돌 감지 | CFG-01, CFG-02, CFG-05, KEY-21 |
+| P1 엔진 | ~~프로젝트 뼈대(CsWin32 AOT 확인), 그리기 방식 흔적 실험~~(2026-12-11 완료), 창 열거·필터, 훅 기반 구조, DPI·프레임 보정, JSON 설정과 핫 리로드, 트레이, 상태 저널, 단축키 충돌 감지 | CFG-01, CFG-02, CFG-05, KEY-21 |
 | P2 AquaSnap 핵심 | 엣지·코너 도킹과 미리보기, 자석 흡착, 8방향 키보드 체계, 모니터 간 이동 | DOCK-01~03, VIS-01, MAG-01, KEY-01~06, MON-04 |
 | P3 존 | 레이아웃 에디터(Grid 먼저, Canvas 다음), 모니터별 레이아웃, 존 단축키, 다중 존 | ZONE-01~05, EDIT-01~06, VIS-02, KEY-11~14, SW-02, MEM-04, MON-01~03, CFG-03, CFG-04 |
 | P4 상호작용 | Glue/타일링, Stretch, Shake/Glass, Always On Top 테두리, Grab And Move, 프레임 마우스 단축키 | GLUE-01, STR-01, SHK-01, GLS-01, TOP-01~03, MOU-01, MOU-02, MOU-11, CFG-06 |
@@ -15,7 +15,7 @@
 
 ## 시작 전에 정할 것
 
-- ~~기술 스택 확정~~ — 2026-12-11 확정 (`docs/portable-design.md` 11절). 단 존 오버레이를 Direct2D와 GDI 중 무엇으로 그릴지는 P1의 흔적 실험 뒤에 정한다
+- ~~기술 스택 확정~~ — 2026-12-11 확정 (`docs/portable-design.md` 11절). 존 오버레이는 흔적 실험 뒤 Direct2D(그래픽 카드)로 정했다 (`spikes/README.md`)
 - 입력 충돌 방침 확정 (`docs/features.md` 10절) — 늦어도 P2 시작 전
 
 ## 단계별 완료 기준
