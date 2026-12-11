@@ -251,7 +251,7 @@ Tessella 는 main 직커밋이지만, 여러 PR 이 동시에 열리는 경우�
 - **C: = 보험 사본**: SessionStart 의 `Sync-Memory` 가 C: 의 더 새 파일만 E: 로 흡수(mtime 비교 — 복원된 옛 C: 가 최신 E: 를 덮지 못함)하고, E: → C: 로 미러한다. C: 디렉토리가 없으면 만든다
 - 동기화 결과는 세션 시작 컨텍스트에 나온다 — `created`(C: 복원 감지) 경고가 뜨면 함께 표시되는 `C: 경로:` 가 `projects` 바로 아래 `E--dev-Tessella\memory` 인지 확인(건수만으로는 엉뚱한 위치 복사를 알아볼 수 없음)
 - 실패하면 `❌ 동기화 실패` + `hook-errors.log` 기록
-- `autoMemoryDirectory` 는 리포 절대경로라 **모든 장비에서 리포 경로가 `E:\dev\Tessella` 이어야** C: 미러가 맞는다. 경로가 다른 장비에서는 메모리를 git pull 로만 받는다
+- `autoMemoryDirectory` 는 리포 절대경로라 **모든 장비에서 리포 경로가 `E:\dev\Tessella` 여야** C: 미러가 맞는다. 경로가 다른 장비에서는 메모리를 git pull 로만 받는다
 - KoEnVue 에서 가져온 작업 교훈 11개가 들어 있다 — 사례는 KoEnVue 것이지만 Tessella 에도 그대로 적용 ([MEMORY.md](../.claude/memory/MEMORY.md))
 
 **⚠️ 메모리는 git 추적 + 공개 저장소 push** — 비밀번호·API 키·토큰, 개인정보, 내부 URL 은 메모리에 저장하지 않는다. `Hide-Secrets` 는 메모리 본문을 마스킹하지 않는다.
