@@ -1,0 +1,21 @@
+---
+name: vhd-native-boot-sandbox
+description: "이 PC 는 3단계 .vhd 네이티브 부팅이고, Windows Sandbox 를 켜면 무한 재부팅이 났다(2026-12-11) — Sandbox 를 다시 권하지 말 것"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 63c7767f-18cc-4699-92cc-5b1ec83dbd2e
+  modified: 2026-12-11T12:29:16.191Z
+---
+
+C: 는 `D:\@VHD\C_a.vhd` 에서 네이티브 부팅한다. 차등 디스크 3단계: `G.vhd`(기준) → `P_a.vhd` → `C_a.vhd`. 형식은 .vhd 이고, Microsoft 의 현재 native boot 문서는 Windows 10 이후 .vhdx 를 요구한다(문서상 지원 범위 밖이지만 평소에는 잘 동작). 사용자의 관리 도구는 `D:\@SCR\VHDmgr`(별도 프로젝트, 작업 노트 있음)이고, "교체" 는 `C_c.vhd`(빈 자식)를 `C_a.vhd` 로 덮어 C: 를 깨끗하게 되돌린다.
+
+2026-12-11: `D:\1.bat` 의 `Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All -NoRestart` 뒤 재부팅했더니 "기능을 사용자 지정 중입니다" 가 100% 까지 간 뒤 재시작하기를 무한 반복했다. 사용자가 USB PE 의 `Change_VHD.bat` 로 C_a 를 초기화해 복구했고, 그때 로그도 사라져 원인은 확정하지 못했다. 하이퍼바이저 자체는 이 환경에서 동작한다(VirtualMachinePlatform 켜짐, HypervisorPresent=True, WSL2 의 ext4.vhdx 는 E:). 공식 문서와 공개 사례 어디에도 "VHD 네이티브 부팅 + Sandbox" 를 다룬 자료가 없다.
+
+**Why:** 앞서 "가상화 OK·WSL2 공존 OK" 만 보고 Sandbox 를 켜도 된다고 판단했는데, VHD 네이티브 부팅이라는 조건을 빠뜨렸다. 그 대가로 사용자가 무한 재부팅과 PE 복구를 겪었다.
+
+**How to apply:**
+- Windows 기능 켜기, 하이퍼바이저나 부팅 설정 변경, 드라이버 설치처럼 부팅 경로에 닿는 일을 권하기 전에 이 환경(3단계 .vhd 네이티브 부팅)부터 고려한다. 판단 근거는 사용자에게 먼저 밝힌다.
+- Sandbox 를 다시 시도하려면 사용자 확인을 받고, 실패하면 PE 에서 C_a 를 초기화하기 전에 로그(`Windows\Logs\CBS`, `Windows\System32\winevt\Logs`)를 D: 로 복사하는 계획을 먼저 세운다.
+- `D:\1.bat` 은 2026-12-11 21시에 다시 썼다. Sandbox 켜기를 빼고 전역 git 설정과 Claude 신뢰 항목 옮기기만 한다(관리자 권한 불필요). `.claude.json` 원본 백업은 사용자 요청으로 만들지 않는다. 대신 정확한 경로 글자만 바꾸고, 고치기 전과 후가 모두 Windows PowerShell 5.1 에서 JSON 으로 읽힐 때만 쓴다(읽히지 않으면 고치지 않음). E:\Sandbox 폴더는 사용자가 지우기로 했다. 옛 판(Sandbox 켜기 포함)은 `D:\1.bat.bak` 이고, 실행하면 같은 무한 재부팅이 날 수 있다.
+- [[c-drive-resets]], [[os-dependent-accept]]
