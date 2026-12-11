@@ -485,3 +485,23 @@ $RECYCLE.BIN/
 # 로컬 전용 Claude Code 설정
 .claude/settings.local.json
 CLAUDE.local.md
+
+# 비밀 파일 — Stop/SessionEnd hook 이 자동 커밋·push 하므로 실수로 올라가지 않게
+*.env
+*.env.*
+secrets/
+secrets.*
+credentials*
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Claude Code 하네스 — 설정은 공유, 런타임 상태는 숨김 (docs/harness.md §2)
+.claude/worktrees/
+.claude/state/
+.claude/hooks/_tmp/
+.claude/*.tmp
+.claude/scratch/
+.claude/*.ps1
+.claude/*.txt

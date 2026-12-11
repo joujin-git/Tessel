@@ -9,6 +9,7 @@ AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And L
 - `docs/features.md` — 기능 명세 (기능 ID, 출처, 동작, 입력 충돌 정리)
 - `docs/portable-design.md` — 포터블 요구사항과 Win32 구현 원칙 (자세한 내용)
 - `docs/roadmap.md` — 개발 단계 (P1~P6)와 단계별 완료 기준
+- `docs/harness.md` — Claude Code 하네스 (서브에이전트, hook, 슬래시 커맨드, 세션 기록 `docs/sessions/`)
 
 기능을 구현하거나 바꿀 때는 해당 기능 ID(예: `DOCK-01`)를 커밋 메시지와 관련 코드 주석에 남긴다.
 
@@ -49,3 +50,8 @@ AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And L
 ## 빌드 (프로젝트 생성 후 갱신)
 
 - 게시 예: `dotnet publish -c Release -r win-x64 -p:PublishAot=true`
+
+## 작업 흐름
+
+- 빌드는 항상 둘 다 한다: `dotnet build`(debug)와 `dotnet publish`(Release AOT). 한쪽만 하면 release exe가 낡는다
+- 커밋하면 푸시까지 한다. 턴 끝의 Stop hook이 미푸시 커밋을 자동으로 push한다

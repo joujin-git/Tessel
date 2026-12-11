@@ -1,0 +1,17 @@
+- [User role — 비개발자 + 바이브 코딩](user_role.md) — 1인 개발자, 용어 풀이 곁들이기, 결정 효과 구체적으로.
+- [Harness design](feedback_harness_design.md) — KoEnVue 하네스를 이어받음: Opus·fastMode false·effort 항상 xhigh·큰 작업만 워크플로우·main 직커밋·Co-Authored-By 없음. Tessel 차이: defaultMode 미설정, P1~P6=개발 단계(규칙은 포터블 규칙 1~6), CLAUDE.md 60줄.
+- [Workflow rules](feedback_workflow_rules.md) — 빌드 = debug + release publish 항상 둘 다, 커밋 = `git push` 까지 (Stop hook 이 턴 끝 자동 push). 저장소는 공개.
+
+아래는 KoEnVue 에서 얻은 작업 교훈 — 사례는 KoEnVue 것이지만 Tessel 에도 그대로 적용한다.
+
+- [OS 의존 버그 감수](os-dependent-accept.md) — 제어 불가 OS(Win32/셸) 동작에 의존하는 버그는 무리한 수정보다 감수 선호.
+- [도구 제약 — 감수 전 실험](tool-limit-verify-first.md) — 제어 가능한 제약(도구/SDK/설정)은 "못 한다" 단정 전 저비용 실험으로 재확인.
+- [안전망은 실패 상태에서 검증](safety-net-verify-in-failure-state.md) — hook·복구 로직은 발동 조건(실패 상태)을 만들어 end-to-end 확인. 건수 말고 위치도 확인. Tessel 저널 원복에도 해당.
+- [근거가 되는 정량 주장은 직접 재현](verify-load-bearing-claims.md) — 서브에이전트 실측·코드 주석이 권고를 떠받치면 메인이 조건 바꿔 재측정.
+- [설정 검증은 런타임 부산물로](verify-with-runtime-artifacts.md) — 내가 만든 산출물은 증거가 아니다(순환논법). 런타임이 남긴 필드·타임스탬프 + 대조군.
+- [규범 문서의 일괄 서술 = 반례 의심 + 사본 전수 grep](normative-doc-blanket-claims.md) — "전부 0" 류는 자기 예외와 모순되기 쉽고 hook·에이전트 사본으로 전파.
+- [부정적 관측은 계측기부터 의심](negative-result-verify-instrument.md) — "로그에 없다/값이 같다/한 번 해보니 안 된다" 는 측정 쪽 결함일 수 있다. 양성 대조군.
+- [수정→검증 반복은 신뢰도 신호](fix-verify-loop-signal.md) — 같은 자리 수정의 결함이 검증마다 또 나오면 그 패턴을 먼저 보고.
+- [검증한 것만 검증했다고 적기](record-only-what-was-verified.md) — 「완료」 지시가 검증 완료인지 추적 종료인지 확인.
+- [시계열로 재고 앱과 같은 기준을 본다](measure-over-time-same-reference.md) — 열림·전환이 끼는 화면 동작은 안정 뒤 1회 측정이 과도 구간 결함을 놓친다. 창 위치 측정에 해당.
+- [PowerShell 창 찾기 — FindWindowW($null) 금지](ps-findwindow-null-string.md) — `$null` 이 빈 문자열로 넘어가 0 반환. 창 찾기·닫기는 `EnumWindows`+PID+클래스만.
