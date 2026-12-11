@@ -100,7 +100,7 @@ docs/
 | **historian** | 세션 정리 — `/wrap-up` | Read, Write, Edit, Glob, Bash |
 | **verifier** | release 전 / 큰 변경 후 — `dotnet build`/`publish`/`test` | Bash, Read, Glob, Grep |
 
-**reviewer 점검표**: 아직 코드가 없어 grep 점검표를 [reviewer.md §1](../.claude/agents/reviewer.md) 안에 둔다(정본 규칙은 CLAUDE.md). 코드가 쌓여 invariant 가 늘어나면 KoEnVue 처럼 `docs/conventions.md` 로 옮기고 reviewer 가 매번 그 파일을 읽게 바꾼다 — 사본이 여러 곳에 있으면 한쪽만 바뀌는 drift 가 생긴다.
+**reviewer 점검표**: 아직 코드가 거의 없어 grep 점검표를 [reviewer.md §1](../.claude/agents/reviewer.md) 안에 둔다(정본 규칙은 CLAUDE.md). 코드가 쌓여 invariant 가 늘어나면 KoEnVue 처럼 `docs/conventions.md` 로 옮기고 reviewer 가 매번 그 파일을 읽게 바꾼다 — 사본이 여러 곳에 있으면 한쪽만 바뀌는 drift 가 생긴다.
 
 ### 워크플로우 — 큰 작업만 수동
 
@@ -110,7 +110,7 @@ docs/
 |-----------|--------|------|
 | `release-review` | correctness·보안·포터블 규칙·동시성 4차원 병렬 리뷰 → 적대적 검증 → **빌드 게이트**(verifier). 포터블 차원은 버전 일관성과 저널 기록(규칙 6)도 점검. SCOPE 기본값은 직전 커밋 | pipeline + adversarial verify + build gate |
 | `bug-hunt` | LL 훅 콜백·큐·처리 스레드·WinEvent·UI 루프의 동시성·수명·저널 경합을 안 나올 때까지 반복 탐색 | loop-until-dry + 다관점 렌즈 |
-| `codebase-audit` | .cs 모듈 전수 병렬 점검 → 포터블 규칙 게이트 → AUDIT 종합 (`docs/audits/` 에 박제 권장) | scope→audit→gate |
+| `codebase-audit` | .cs 모듈 전수 병렬 점검(tests/·spikes/ 제외) → 포터블 규칙 게이트 → AUDIT 종합 (`docs/audits/` 에 박제 권장) | scope→audit→gate |
 | `design-compare` | 기능 설계 3안 제안 → judge panel 점수화 → 합성 (`args.feature` 필수) | judge panel |
 | `harness-optimize` | 하네스 구성요소 점검 → completeness critic | inspect + critic |
 

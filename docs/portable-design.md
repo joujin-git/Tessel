@@ -130,8 +130,8 @@ Tessel이 쓰지 않아도 Windows가 모든 프로그램에 대해 남기는 �
 |---|---|---|
 | 언어·런타임 | C# / .NET 10, NativeAOT 단일 exe | .NET 런타임 설치 없이 exe 하나로 돈다 |
 | 대상 | Windows 11, `win-x64`만 | 개발 노트북(Windows 11, x64)과 Windows Sandbox로 확인할 수 있는 범위와 지원 범위를 맞춘다. Windows 10은 2025년 10월에 지원이 끝났다. ARM에서는 x64 에뮬레이션으로 돌고, 코드는 CPU에 기대지 않게 써서 나중에 ARM64 빌드만 추가할 수 있게 한다 |
-| Win32 API 선언 | CsWin32 (Microsoft 공식 소스 생성기) | Tessel은 창·훅·DWM·가상 데스크톱·(쓴다면) Direct2D까지 다뤄 선언할 API가 많고 COM 방식 API가 섞인다. 손으로 쓰면 COM 함수 표 순서 실수가 실행 중 충돌로 이어진다. 빌드할 때만 쓰고 exe에는 아무것도 더하지 않는다 |
-| 외부 NuGet | exe에 들어가는 패키지 0개. 빌드 전용 도구(CsWin32)와 테스트 도구(xUnit)만 허용 | 남의 코드가 exe에 섞이지 않아 흔적·보안·크기를 통제하기 쉽다. 설정 JSON(System.Text.Json 소스 생성)과 로그는 .NET 기본 기능으로 한다 |
+| Win32 API 선언 | CsWin32 (Microsoft 공식 소스 생성기) | Tessel은 창·훅·DWM·가상 데스크톱·Direct2D까지 다뤄 선언할 API가 많고 COM 방식 API가 섞인다. 손으로 쓰면 COM 함수 표 순서 실수가 실행 중 충돌로 이어진다. 빌드할 때만 쓰고 exe에는 아무것도 더하지 않는다 |
+| 외부 NuGet | exe에 들어가는 패키지 0개. 빌드 전용 도구(CsWin32)와 테스트 도구(xUnit)만 허용. 패키지 원본은 저장소의 `NuGet.config`로 nuget.org 하나만 쓴다 | 남의 코드가 exe에 섞이지 않아 흔적·보안·크기를 통제하기 쉽다. 설정 JSON(System.Text.Json 소스 생성)과 로그는 .NET 기본 기능으로 한다 |
 | 설정 창 | Win32 표준 컨트롤 | 버튼·체크박스·목록을 직접 그리지 않아도 되고 키보드·접근성이 기본으로 따라온다 |
 | 존 오버레이·레이아웃 에디터 | Direct2D, 그래픽 카드 사용 (기본 렌더 타깃) | 화면 품질(반투명·가장자리·애니메이션)이 가장 좋다. 2026-12-11 흔적 실험에서 그래픽 카드·소프트웨어 모드 모두 그래픽 캐시·레지스트리·AppData 흔적이 0건이었다(아래) |
 | 화면 언어 | 한국어·영어 (자동/한국어/영어 선택) | 화면 문구는 처음부터 한 곳(문구 표)에 모은다. 로그와 설정 파일 키는 영어 |
@@ -141,7 +141,7 @@ Tessel이 쓰지 않아도 Windows가 모든 프로그램에 대해 남기는 �
 
 - 빌드와 테스트는 Windows에서만 한다. NativeAOT는 다른 OS용 크로스 컴파일을 지원하지 않는다
 - **CsWin32 AOT 설정**: 공식 문서가 권장하는 `<CsWin32RunAsBuildTask>true</CsWin32RunAsBuildTask>`와 `<DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>`를 쓴다. 이때 `LibraryImport`와 `GeneratedComInterface` 기반 코드가 생성된다. 2026-12-11 `spikes/InteropCheck`로 publish한 exe에서 일반 함수와 COM(`IVirtualDesktopManager`)이 모두 동작함을 확인했다. Direct2D·DXGI COM도 `spikes/D2DTrace`에서 동작했다
-- **Windows 버전 경고(CA1416)는 끈다**: CsWin32는 API마다 최소 Windows 버전을 표시하는데 `net10.0-windows`의 기본 최소 OS가 Windows 7이라 경고가 쏟아진다. 최소 OS만 올리면 `NETSDK1135` 빌드 오류이고, 대상 프레임워크에 Windows 버전을 적으면 Windows 런타임 연동 코드가 exe에 들어가 커진다(1.8MB→3.5MB). Windows 11(10.0.22000)보다 새 API를 쓰는지는 reviewer가 생성 코드로 확인한다(2026-12-11 결정)
+- **Windows 버전 경고(CA1416)는 끈다**: CsWin32는 API마다 최소 Windows 버전을 표시하는데 `net10.0-windows`의 기본 최소 OS가 Windows 7이라 경고가 쏟아진다. 최소 OS만 올리면 `NETSDK1135` 빌드 오류이고, 대상 프레임워크에 Windows 버전을 적으면 Windows 런타임 연동 코드가 exe에 들어가 커진다(`spikes/InteropCheck` 실험에서 1.8MB→3.5MB). Windows 11(10.0.22000)보다 새 API를 쓰는지는 reviewer가 생성 코드로 확인한다(2026-12-11 결정)
 - **Direct2D 흔적 실험** (2026-12-11): `spikes/D2DTrace`로 대조군(Direct2D 안 씀)·그래픽 카드 2회·소프트웨어 1회를 돌려 실행 전후의 그래픽 캐시 폴더·HKCU 그래픽 키·AppData 전체를 비교했다. Tessel 쪽 흔적은 모두 0건이었다(같은 시간 다른 프로그램의 쓰기는 매번 수십~수백 건 잡혀 측정이 동작함을 확인). 기본 어댑터는 NVIDIA RTX 4060이었다. **글자(DirectWrite)·효과·비트맵과 AMD·Intel이 기본인 장비는 아직 확인하지 않았다** — 그런 그리기를 넣을 때 같은 스크립트로 다시 재고, 흔적이 나오면 사용자에게 다시 확인한다. 자세한 결과는 `spikes/README.md`
 
 ## 12. 검증 체크리스트

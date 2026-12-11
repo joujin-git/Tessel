@@ -7,7 +7,7 @@ export const meta = {
   ],
 }
 
-// 호출: Workflow({ name: 'bug-hunt', args: { target: 'src/Hooks/' } })
+// 호출: Workflow({ name: 'bug-hunt', args: { target: 'src/Tessel/Core/' } })
 const TARGET = (args && args.target) ? String(args.target) : '저장소 전체 코드의 스레드 경로 (LL 훅 콜백 → 큐 → 처리 스레드 + WinEvent 콜백 + UI 메시지 루프)'
 
 const BUGS_SCHEMA = {
