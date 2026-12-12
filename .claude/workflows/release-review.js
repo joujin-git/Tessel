@@ -67,7 +67,7 @@ const DIMENSIONS = [
   {
     key: 'security',
     prompt: `Tessella 의 다음 범위를 보안 관점에서 리뷰하라: ${SCOPE}.
-중점: Win32 P/Invoke 시그니처의 marshalling 안전성, app.manifest(uiAccess 금지·asInvoker), 「관리자로 다시 시작」 경로, 다른 프로세스 창을 다루는 신뢰 경계(UIPI — 관리자 창은 감지해 건너뛰기), 설정 JSON·CLI 인자·단일 인스턴스 인자 전달의 입력 검증, DLL 인젝션·in-context 훅 금지(포터블 규칙 5).
+중점: Win32 P/Invoke 시그니처의 marshalling 안전성, app.manifest(uiAccess 금지·asInvoker), 「관리자 권한으로 실행」(CFG-11 — runas 자기 재실행·작업 스케줄러 가장 높은 권한·재실행 때 이전 프로세스 종료 대기) 경로, 다른 프로세스 창을 다루는 신뢰 경계(UIPI — 관리자 창은 감지해 건너뛰기), 설정 JSON·CLI 인자·단일 인스턴스 인자 전달의 입력 검증, DLL 인젝션·in-context 훅 금지(포터블 규칙 5).
 각 발견에 file:line 과 근거. 확실한 것만 high 이상.`,
   },
   {

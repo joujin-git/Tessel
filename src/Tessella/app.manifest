@@ -3,7 +3,7 @@
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
 
   <!-- 일반 사용자 권한으로 실행한다. uiAccess 는 코드 서명과 보호 폴더 설치가 필요해 포터블과 양립할 수 없다
-       (CLAUDE.md 구현 원칙). 관리자 창 제어는 「관리자로 다시 시작」 옵션으로 한다. -->
+       (CLAUDE.md 구현 원칙). 관리자 창 제어는 「관리자 권한으로 실행」 옵션(CFG-11)으로 한다. -->
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
