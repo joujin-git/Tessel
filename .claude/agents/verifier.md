@@ -80,7 +80,7 @@ sha256sum src/Tessella/bin/Release/net10.0-windows/win-x64/publish/Tessella.exe
 - 트레이 메뉴, 설정 파일 핫 리로드
 - 강제 종료 후 재실행 시 원복 (투명도·topmost·숨김·Reparent)
 - 멀티 모니터·혼합 DPI·관리자 권한 창
-- Windows Sandbox 흔적 점검 (레지스트리·AppData·예약 작업)
+- 포터블 흔적 검사 (portable-design.md 12절 — 실행 전후 비교 + 프로세스별 기록, 관리자 터미널) — 단계 완료·흔적 위험 기능 변경 때
 ```
 
 ## 금지 사항

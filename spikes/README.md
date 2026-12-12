@@ -50,4 +50,4 @@ pwsh -NoProfile -File spikes/D2DTrace/Measure-Trace.ps1 -Exe spikes/D2DTrace/bin
 **아직 확인하지 않은 것 — 해당 기능을 만들 때 이 스크립트로 다시 잰다**
 - 글자 그리기(DirectWrite), Direct2D 효과(흐림 등), 비트맵 — 이번에는 사각형·타원만 그렸다
 - AMD·Intel 그래픽이 기본 어댑터인 장비 — 이 노트북은 NVIDIA 가 0번이었다
-- Windows Sandbox — Sandbox 의 그래픽은 가상 장치라 실제 드라이버 캐시와 다르다. 앱 전체의 흔적 점검(portable-design.md 12절)은 Sandbox 에서 따로 한다
+- 앱 전체의 흔적 — portable-design.md 12절 방식(실행 전후 비교 + 프로세스별 기록)으로 P1 에서 잰다. 이 스크립트의 전후 비교를 앱 전체 범위로 넓혀 쓴다. Windows Sandbox 는 이 PC(.vhd 네이티브 부팅)에서 기능을 켜자 무한 재부팅이 나서 쓰지 않는다(2026-12-12 결정)

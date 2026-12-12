@@ -43,7 +43,7 @@ AquaSnap과 PowerToys의 창 관리 기능(FancyZones, Always On Top, Crop And L
 
 ## 검증
 
-- 포터블 여부는 Windows Sandbox에서 실행 전후를 비교해 확인한다. Tessella가 쓰거나 Tessella 때문에 생긴 흔적(레지스트리·AppData·예약 작업·드라이버 캐시)이 없어야 한다. Windows가 모든 프로그램에 남기는 기록은 `docs/portable-design.md` 2절의 예외 목록만 허용한다.
+- 포터블 여부는 개발 PC에서 실행 전후 비교와 프로세스별 기록(Windows 내장 ETW)을 함께 써서 확인한다(Windows Sandbox는 이 PC에서 무한 재부팅이 나서 쓰지 않는다). 각 단계 완료 때와 흔적 위험 기능을 넣을 때 한다 — 방법은 `docs/portable-design.md` 12절. Tessella가 쓰거나 Tessella 때문에 생긴 흔적(레지스트리·AppData·예약 작업·드라이버 캐시)이 없어야 한다. Windows가 모든 프로그램에 남기는 기록은 `docs/portable-design.md` 2절의 예외 목록만 허용한다.
 - 창 상태를 바꾸는 기능은 앱을 강제 종료한 뒤 다시 실행했을 때 원래대로 돌아오는지 테스트한다.
 - 멀티 모니터, 혼합 DPI, 관리자 권한 창을 테스트 시나리오에 포함한다.
 - 자세한 체크리스트는 `docs/portable-design.md` 12절.
