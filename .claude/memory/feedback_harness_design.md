@@ -23,7 +23,7 @@ Tessella 하네스는 2026-12-11 사용자 요청("koenvue 프로젝트 참고�
 ## Tessella 에 맞춘 차이
 
 - **권한 모드(`defaultMode`)는 settings.json 에 넣지 않았다.** KoEnVue 는 `bypassPermissions` 를 settings 에 두지만, Claude 는 자기 권한 모드를 낮추는 설정을 직접 쓰지 않는다. 사용자가 원하면 직접 추가한다(docs/harness.md §1)
-- **규칙 이름**: KoEnVue 의 P1–P6 은 규칙이지만 Tessella 의 **P1~P6 은 개발 단계**(docs/roadmap.md). Tessella 규칙은 **포터블 절대 규칙 1~6**(CLAUDE.md). hook·에이전트 문구 모두 이 구분을 따른다
+- **규칙 이름**: KoEnVue 의 P1–P6 은 규칙이지만 Tessella 의 **P1~P4 는 개발 단계**(docs/roadmap.md). Tessella 규칙은 **포터블 절대 규칙 1~6**(CLAUDE.md). hook·에이전트 문구 모두 이 구분을 따른다
 - **CLAUDE.md 줄 제한 60**(KoEnVue 30) — 포터블 규칙·구현 원칙을 CLAUDE.md 에 직접 두기 때문. 값은 `_common.ps1` 의 `$ClaudeMdLineLimit`
 - **reviewer 점검표**는 아직 코드가 없어 reviewer.md 안에 grep 점검표로 둔다. invariant 가 늘면 `docs/conventions.md` 로 옮긴다
 - **doc-sync 매핑**은 코드 폴더 구조가 정해지면 `Get-DocSyncReminders` 에 폴더별 규칙을 추가한다

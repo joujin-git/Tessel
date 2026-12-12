@@ -8,7 +8,7 @@ $source = if ($payload) { [string]$payload.source } else { 'startup' }
 $root = Get-ProjectRoot
 $lines = New-Object System.Collections.Generic.List[string]
 $lines.Add("[harness] Tessella 하네스 활성화 — 작업은 thinking mode + effort(적응형)로 수행됩니다. 단순 작업은 가볍게, 복잡한 작업은 깊게.")
-$lines.Add("기본 규칙: model=opus(fast mode 미사용 — 품질 우선), effort=xhigh, language=korean. CLAUDE.md 의 포터블 절대 규칙 1~6 준수가 필수입니다. (P1~P6 은 Tessella 에서 규칙이 아니라 개발 단계 — docs/roadmap.md)")
+$lines.Add("기본 규칙: model=opus(fast mode 미사용 — 품질 우선), effort=xhigh, language=korean. CLAUDE.md 의 포터블 절대 규칙 1~6 준수가 필수입니다. (P1~P4 는 Tessella 에서 규칙이 아니라 개발 단계 — docs/roadmap.md)")
 $lines.Add("멀티에이전트(Workflow)는 큰 작업에만 수동 호출 — 코드리뷰·감사·릴리즈·설계비교·버그헌트. 일상 작업은 단일 세션 + 필요 시 서브에이전트(explorer/verifier 등).")
 $lines.Add('')
 
@@ -155,8 +155,8 @@ if (Test-Path $errLog) {
 $lines.Add('')
 $lines.Add('## 항상 적용 규칙')
 $lines.Add('1. **서브에이전트 재사용**: 탐색은 explorer, 설계는 planner, 검증은 reviewer, 문서는 docs-keeper, 빌드는 verifier, 세션 정리는 historian. 메인 세션을 깔끔하게 유지하세요.')
-$lines.Add('2. **코드 변경 → 문서 동기화**: *.cs, *.csproj, app.manifest 수정 시 docs-keeper 가 docs/(features·roadmap·portable-design) 갱신. 기능 ID(예: DOCK-01)는 커밋 메시지와 코드 주석에 남깁니다.')
-$lines.Add('3. **포터블 절대 규칙 1~6**: CLAUDE.md 가 정본. 다른 프로세스 창 상태를 바꾸는 코드는 바꾸기 전 state\journal.json 기록, %APPDATA%·레지스트리 쓰기 금지 — reviewer 가 점검합니다.')
+$lines.Add('2. **코드 변경 → 문서 동기화**: *.cs, *.csproj, app.manifest 수정 시 docs-keeper 가 docs/(features·roadmap·portable-design) 갱신. 기능 ID(예: MAG-01)는 커밋 메시지와 코드 주석에 남깁니다.')
+$lines.Add('3. **포터블 절대 규칙 1~6**: CLAUDE.md 가 정본. 파일은 exe 옆 Tessella_*.* 만, 다른 프로세스 창 상태를 바꾸는 코드는 바꾸기 전 Tessella_journal.json 기록(현재 범위엔 대상 없음), %APPDATA%·레지스트리 쓰기 금지 — reviewer 가 점검합니다.')
 $lines.Add('4. **세션 종료**: dirty tree면 자동 wip 커밋 + docs/sessions/ 요약이 추가됩니다. 의미 있게 종료하려면 `/wrap-up`.')
 $lines.Add('5. **빌드 = 항상 둘 다**: `dotnet build` (debug) + `dotnet publish -r win-x64 -c Release` (AOT). 한쪽만 하면 release exe outdated — verifier 서브에이전트 권장.')
 $lines.Add('6. **커밋 = 항상 푸시까지**: `git commit` 후 즉시 `git push`. Stop hook(턴 끝)이 자동 처리하지만, 다른 장비에서 즉시 받을 수 있도록 확인하세요.')

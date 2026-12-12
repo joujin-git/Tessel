@@ -60,7 +60,7 @@ const audited = await pipeline(
   (m) => agent(
     `Tessella 의 다음 모듈을 정독 감사하라: ${m}.
 버그·레이스·견고성·중복 구현·매직넘버·명명·죽은 코드·성능·문서 drift(docs/features.md 기능 ID 와 동작 일치) 를 본다. 각 issue 에 file:line·근거·수정 제안.
-포터블 규칙(CLAUDE.md 1~6): exe 옆 config/logs/state 만 사용, AppData·레지스트리·작업 스케줄러 쓰기 금지(사용자 opt-in 예외는 원복 경로 필수), 서비스·드라이버·DLL 인젝션 금지(out-of-context WinEvent·LL 훅만), 다른 프로세스 창 변경 전 journal 기록. 구현 원칙: LL 훅 콜백 즉시 반환, DPI·프레임 보정, WM_NCHITTEST 는 SendMessageTimeout, UIPI 창 건너뛰기, 가상 데스크톱 COM 실패 격리.`,
+포터블 규칙(CLAUDE.md 1~6): exe 옆 Tessella_*.* 파일만 사용(하위 폴더 없음, 폴더 밖은 opt-in 자동 실행 바로가기뿐), AppData·레지스트리·작업 스케줄러 쓰기 금지(사용자 opt-in 예외는 원복 경로 필수), 서비스·드라이버·DLL 인젝션 금지(out-of-context WinEvent·LL 훅만), 다른 프로세스 창 변경 전 journal 기록. 구현 원칙: LL 훅 콜백 즉시 반환, DPI·프레임 보정, WM_NCHITTEST 는 SendMessageTimeout, UIPI 창 건너뛰기, 가려진 창(다른 가상 데스크톱) 제외·비공개 가상 데스크톱 COM 미사용.`,
     { label: `audit:${m}`, phase: 'Audit', schema: ISSUES_SCHEMA }
   )
 )

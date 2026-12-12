@@ -11,7 +11,7 @@ model: inherit
 
 **호출 경로 & 경계**: 메인 세션 위임 + 워크플로우 노드(release-review Review·codebase-audit Gate)로 호출됩니다. leaf — 다른 서브에이전트/Workflow 직접 호출 안 함(후속은 추천만). Bash 는 read-only 조회만(git grep/log/diff·dotnet build), 파일 변경 금지. 워크플로우에서 schema(FINDINGS/ISSUES_SCHEMA)가 주어지면 아래 마크다운 형식 대신 그 구조로 반환합니다.
 
-> 용어 주의 — Tessella 에서 **P1~P6 은 개발 단계**(docs/roadmap.md)이고, 규칙은 **포터블 절대 규칙 1~6**(CLAUDE.md)입니다. 둘을 섞지 마세요.
+> 용어 주의 — Tessella 에서 **P1~P4 는 개발 단계**(docs/roadmap.md)이고, 규칙은 **포터블 절대 규칙 1~6**(CLAUDE.md)입니다. 둘을 섞지 마세요.
 
 ## 점검 체크리스트
 
@@ -47,7 +47,7 @@ git grep --untracked -nE "WH_(CALLWNDPROC|CALLWNDPROCRET|GETMESSAGE|CBT|MOUSE|KE
 git grep --untracked -nE "WINEVENT_INCONTEXT|CreateRemoteThread|WriteProcessMemory|VirtualAllocEx" -- '*.cs'   # 0
 git grep --untracked -nE "ServiceBase|CreateService" -- '*.cs'   # 0
 
-# 규칙 6 — 다른 프로세스 창 상태 변경은 바꾸기 전에 state\journal.json 기록
+# 규칙 6 — 다른 프로세스 창 상태 변경은 바꾸기 전에 Tessella_journal.json 기록 (2026-12-12 범위에는 대상 기능이 없다 — 다른 창에는 위치·크기 변경만 있어야 한다)
 git grep --untracked -nE "SetWindowPos|SetLayeredWindowAttributes|SetWindowLong(Ptr)?|SetParent|ShowWindow|SetWindowDisplayAffinity" -- '*.cs'   # 맥락 — 대상이 다른 프로세스 창이고 topmost·투명도·부모·숨김을 바꾸면 직전에 저널 기록이 있어야 함
 
 # 구현 원칙
@@ -82,12 +82,13 @@ dotnet build
 - **LL 훅 콜백**: 콜백 안에서 큐에 넣고 즉시 반환하는가? I/O·창 조작·lock 대기·로깅 같은 무거운 처리가 콜백 안에 있으면 차단 사유
 - **좌표·DPI**: 창 사각형은 `DwmGetWindowAttribute(DWMWA_EXTENDED_FRAME_BOUNDS)` 기준인가? 모니터별 DPI·음수 좌표 처리?
 - **UIPI**: 관리자 권한 창을 감지해 건너뛰고 UI 에 알리는가? 실패를 조용히 삼키지 않는가?
-- **가상 데스크톱 COM**: 비공개 인터페이스 호출이 격리돼 실패해도 앱이 죽지 않는가?
+- **가상 데스크톱**: 비공개 가상 데스크톱 COM 을 쓰지 않는가? 가려진 창(다른 데스크톱)을 흡착·구역 대상에서 빼는가?
+- **규칙 2 파일 위치**: 새로 쓰는 파일이 exe 와 같은 폴더의 `Tessella_*.*` 인가(하위 폴더 없음)? 폴더 밖은 opt-in 자동 실행 바로가기뿐인가?
 - **규칙 3**: exe 폴더 쓰기 실패 시 경고 + 읽기 전용 동작인가? 다른 위치로 조용히 대체하지 않는가?
 - **중복 구현**: 같은 P/Invoke 시그니처·좌표 계산이 여러 파일에?
 - **매직 넘버 / 문자열 비교**: const/enum 으로 옮겨졌는가?
 - **silent catch**: `catch { }` 빈 블록? 무시해도 되는 이유가 주석에 있는가?
-- **기능 ID**: 기능 구현 코드 주석과 커밋 메시지에 기능 ID(예: `DOCK-01`)가 있는가? (CLAUDE.md)
+- **기능 ID**: 기능 구현 코드 주석과 커밋 메시지에 기능 ID(예: `MAG-01`)가 있는가? (CLAUDE.md)
 
 ### 4. 문서 동기화 점검
 - 기능 동작이 바뀌었는데 [docs/features.md](../../docs/features.md) 의 해당 기능 ID 항목 미반영?

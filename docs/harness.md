@@ -39,7 +39,7 @@ Tessella 작업을 위한 Claude Code 하네스 구성 레퍼런스다. **KoEnVu
 | .claude/ git | settings·agents·skills·workflows·hooks·memory 추적 | 장비 간 하네스 공유 |
 | CLAUDE.md | ≤60 줄 | InstructionsLoaded hook 이 경고. 값은 `_common.ps1` 의 `$ClaudeMdLineLimit` (KoEnVue 는 30 — Tessella 는 포터블 규칙·구현 원칙을 CLAUDE.md 에 직접 둬서 넉넉히) |
 
-**용어 구분**: KoEnVue 의 P1–P6 은 규칙이지만, **Tessella 의 P1~P6 은 개발 단계**(docs/roadmap.md)다. Tessella 의 규칙은 **포터블 절대 규칙 1~6**(CLAUDE.md)이고, hook·에이전트·워크플로우 문구는 모두 이 구분을 따른다.
+**용어 구분**: KoEnVue 의 P1–P6 은 규칙이지만, **Tessella 의 P1~P4 는 개발 단계**(docs/roadmap.md)다. Tessella 의 규칙은 **포터블 절대 규칙 1~6**(CLAUDE.md)이고, hook·에이전트·워크플로우 문구는 모두 이 구분을 따른다.
 
 ## 2. 파일 구조
 
@@ -108,8 +108,8 @@ docs/
 
 | 워크플로우 | 무엇을 | 패턴 |
 |-----------|--------|------|
-| `release-review` | correctness·보안·포터블 규칙·동시성 4차원 병렬 리뷰 → 적대적 검증 → **빌드 게이트**(verifier). 포터블 차원은 버전 일관성과 저널 기록(규칙 6)도 점검. SCOPE 기본값은 직전 커밋 | pipeline + adversarial verify + build gate |
-| `bug-hunt` | LL 훅 콜백·큐·처리 스레드·WinEvent·UI 루프의 동시성·수명·저널 경합을 안 나올 때까지 반복 탐색 | loop-until-dry + 다관점 렌즈 |
+| `release-review` | correctness·보안·포터블 규칙·동시성 4차원 병렬 리뷰 → 적대적 검증 → **빌드 게이트**(verifier). 포터블 차원은 버전 일관성과 원복 경로(시스템 설정 이전 값 — 규칙 4, 저널 — 규칙 6)도 점검. SCOPE 기본값은 직전 커밋 | pipeline + adversarial verify + build gate |
+| `bug-hunt` | LL 훅 콜백·큐·처리 스레드·WinEvent·UI 루프의 동시성·수명·상태 파일 경합을 안 나올 때까지 반복 탐색 | loop-until-dry + 다관점 렌즈 |
 | `codebase-audit` | .cs 모듈 전수 병렬 점검(tests/·spikes/ 제외) → 포터블 규칙 게이트 → AUDIT 종합 (`docs/audits/` 에 박제 권장) | scope→audit→gate |
 | `design-compare` | 기능 설계 3안 제안 → judge panel 점수화 → 합성 (`args.feature` 필수) | judge panel |
 | `harness-optimize` | 하네스 구성요소 점검 → completeness critic | inspect + critic |
