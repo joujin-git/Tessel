@@ -3,7 +3,7 @@
 - [인터뷰 적극 사용](feedback-interview-actively.md) — 결정이 조금이라도 필요하면 AskUserQuestion 으로 묻기. 선택지마다 결과·권장안, 근거는 먼저 확인.
 - [C: 수시 초기화](c-drive-resets.md) — 정기 복원·VHD 교체로 전역 git 설정·Sandbox 기능이 사라짐. 세션 시작 때 `git var GIT_AUTHOR_IDENT`·InstallState 재확인.
 - [폴더 이름 변경 시 Claude 흔적 2곳](claude-rename-traces.md) — ~/.claude.json(신뢰, 밖에서 고침) + 앱 「환경」(json 은 앱이 Local Storage 사본으로 되돌림 → 앱 화면에서만). 12-12 두 번째 교체에서 확정: 1.bat [3/3] 이 [완료] 를 찍어도 앱이 켜지면 되돌아감(json 은 `fileMirrored` 사본).
-- [VHD 부팅 + Sandbox 무한 재부팅](vhd-native-boot-sandbox.md) — C: = 3단계 .vhd 네이티브 부팅. Sandbox 켜기 → 무한 재부팅(12-11). 부팅에 닿는 변경은 이 환경부터 고려.
+- [VHD 부팅 + Sandbox 무한 재부팅](vhd-native-boot-sandbox.md) — C: = 3단계 .vhd 네이티브 부팅. Sandbox 켜기 → 무한 재부팅(12-11). 부팅에 닿는 변경은 이 환경부터 고려. 12-12 14:01 P_a 병합 → 1.bat 불필요.
 - [Workflow rules](feedback_workflow_rules.md) — 빌드 = debug + release publish 항상 둘 다, 커밋 = `git push` 까지 (Stop hook 이 턴 끝 자동 push). 저장소는 공개.
 
 아래는 KoEnVue 에서 얻은 작업 교훈 — 사례는 KoEnVue 것이지만 Tessella 에도 그대로 적용한다.
