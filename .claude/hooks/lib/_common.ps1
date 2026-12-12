@@ -321,7 +321,7 @@ function Invoke-Push {
 
 # 변경된 코드/설정 파일 경로 목록 → 동기화가 필요한 docs 목록.
 # 구 post-edit-doc-sync.ps1(매 Edit/Write PostToolUse, 콜드스타트 ~245ms/편집)의 매핑을 여기로
-# 단일화(P4) — stop-record 가 턴 끝에 dirty 파일을 한 번에 통과시켜 리마인더를 만든다.
+# 단일화(KoEnVue 하네스 규칙 P4 — Tessella 의 P4 개발 단계와 다름) — stop-record 가 턴 끝에 dirty 파일을 한 번에 통과시켜 리마인더를 만든다.
 # 더 구체적인 패턴(app.manifest·csproj)이 일반형(*.cs)보다 앞서야 한다 — 첫 매치 우선.
 # 폴더별 규칙(src/Tessella/Core·App, spikes)은 *.cs 규칙보다 위에 둔다(docs/harness.md §5).
 # 반환: @( @{ Docs=[]; Reason=''; Sample='' } ) — Docs 조합별 1건(dedup).

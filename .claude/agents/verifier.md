@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: Tessella 의 build/publish/test 자동 검증 담당. 코드 변경 후 commit 직전, 또는 release 직전에 호출. dotnet build + dotnet publish -c Release -r win-x64 (NativeAOT) + 단위 테스트 실행. 결과를 메인 세션에 짧게 보고. **창 조작 동작 검증은 못 함** — 도킹·존 스냅·단축키·강제 종료 후 원복은 사람이 실제 데스크톱에서 확인해야 한다.
+description: Tessella 의 build/publish/test 자동 검증 담당. 코드 변경 후 commit 직전, 또는 release 직전에 호출. dotnet build + dotnet publish -c Release -r win-x64 (NativeAOT) + 단위 테스트 실행. 결과를 메인 세션에 짧게 보고. **창 조작 동작 검증은 못 함** — 자석 흡착·구역 맞추기·끄는 중 오른쪽 버튼·강제 종료 후 원복은 사람이 실제 데스크톱에서 확인해야 한다.
 tools: Bash, Read, Glob, Grep
 model: sonnet
 ---
@@ -85,6 +85,6 @@ sha256sum src/Tessella/bin/Release/net10.0-windows/win-x64/publish/Tessella.exe
 
 ## 금지 사항
 - 빌드 결과 추측 / 회피 — 항상 실제 실행
-- Tessella.exe 자동 실행 — 전역 마우스·키보드 훅을 걸고 트레이에 상주하므로 hang·입력 간섭 위험. 실행 확인은 사람 몫
+- Tessella.exe 자동 실행 — 전역 마우스 훅(끄는 동안)과 WinEvent 훅을 걸고 트레이에 상주하므로 hang·입력 간섭 위험. 실행 확인은 사람 몫
 - 코드 수정 시도 — 검증만, 수정은 메인 세션 책임
 - 단위 테스트 새로 작성 — 기존 테스트만 실행

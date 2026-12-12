@@ -50,7 +50,7 @@ const ANGLES = [
 phase('Propose')
 const proposals = await parallel(ANGLES.map((a) => () =>
   agent(
-    `Tessella (Windows 창 관리 앱 — AquaSnap·PowerToys 창 기능 통합, C#/.NET 10 NativeAOT 단일 exe, 완전 포터블) 에 다음 기능을 "${a.lens}" 관점에서 설계하라: "${FEATURE}".
+    `Tessella (Windows 창 관리 앱 — 자석 흡착·구역 맞추기, C#/.NET 10 NativeAOT 단일 exe, 완전 포터블) 에 다음 기능을 "${a.lens}" 관점에서 설계하라: "${FEATURE}".
 구현 단계, 건드릴 파일, 리스크, 포터블 규칙(CLAUDE.md 1~6)·구현 원칙 영향, 관련 기능 ID(docs/features.md)를 구체적으로. 코드는 쓰지 말고 설계만.`,
     { label: `propose:${a.key}`, phase: 'Propose', agentType: 'planner', schema: PROPOSAL_SCHEMA }
   ).then((p) => (p ? { angle: a.key, proposal: p } : null))

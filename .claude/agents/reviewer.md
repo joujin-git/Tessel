@@ -39,7 +39,7 @@ git grep --untracked -nE "Environment\.CurrentDirectory|Directory\.GetCurrentDir
 
 # 규칙 4 — 레지스트리·작업 스케줄러·시스템 설정 (사용자 opt-in + 이전 값 저장 + 원복 + 「흔적 제거」 등록일 때만 허용)
 git grep --untracked -nE "Microsoft\.Win32\.Registry|Registry\.(CurrentUser|LocalMachine)|Reg(CreateKey|SetValue|OpenKey|DeleteKey)" -- '*.cs'   # 0 (예외는 위 조건 확인)
-git grep --untracked -nE "schtasks|ITaskService|TaskScheduler" -- '*.cs'   # 관리자 자동 시작 opt-in 경로에만
+git grep --untracked -nE "schtasks|ITaskService|TaskScheduler" -- '*.cs'   # 자동 실행(CFG-08) opt-in 경로에만
 git grep --untracked -nE "SystemParametersInfo" -- '*.cs'   # SPI_SET* 은 이전 값 저장·원복 필수. SPIF_UPDATEINIFILE 은 영구 기록이라 특히 주의
 
 # 규칙 5 — 서비스·드라이버·셸 확장·DLL 인젝션 금지. 훅은 WH_MOUSE_LL / WH_KEYBOARD_LL + out-of-context WinEvent 만

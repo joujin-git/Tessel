@@ -17,7 +17,7 @@ model: inherit
 
 ### 1. 컨텍스트 확보
 - [CLAUDE.md](../../CLAUDE.md) — 포터블 절대 규칙·구현 원칙·기술 스택
-- [docs/features.md](../../docs/features.md) — 해당 기능 ID 의 동작, 출처([AS]/[PT]), §10 입력 충돌 방침
+- [docs/features.md](../../docs/features.md) — 해당 기능 ID 의 동작, 출처([AS]/[PT]), §4 입력 정리
 - [docs/roadmap.md](../../docs/roadmap.md) — 지금 어느 단계(P1~P4)이고, 이 작업이 그 단계 범위·완료 기준에 맞는지. 앞 단계가 끝나지 않았는데 뒤 단계 기능을 끌어오면 명시
 - [docs/portable-design.md](../../docs/portable-design.md) — 파일 배치, 흔적 정책, 훅 구조, 저널, DPI, 가상 데스크톱
 - `docs/plans/` 에 같은 영역의 기존 설계가 있는지, `spikes/README.md` 에 관련 실험 결과가 있는지
@@ -37,7 +37,7 @@ model: inherit
 | 규칙 5 감시 방식 | 새 훅이 필요한가? out-of-context WinEvent / LL 훅만인가? | portable-design §3 |
 | 규칙 6 저널 | 다른 프로세스 창 상태를 바꾸는가? 저널 기록·원복·강제 종료 후 복구 경로? | portable-design §5 |
 | 구현 원칙 | LL 훅 즉시 반환, DPI·프레임 보정, NCHITTEST 타임아웃, UIPI 건너뛰기, 가려진 창(다른 가상 데스크톱) 제외 중 해당 항목 | CLAUDE.md 「구현 원칙」 |
-| 입력 충돌 | 새 단축키·마우스 조작이 기존 것과 겹치는가? | features.md §10 |
+| 입력 충돌 | 새 마우스 조작이 기존 것(끌기·끄는 중 오른쪽 버튼·Windows 기본 스냅)과 겹치는가? 전역 단축키는 없다 — 넣으려면 사용자 결정 | features.md §4 |
 
 ### 3. 계획 산출
 
@@ -91,7 +91,7 @@ model: inherit
 
 메인 세션에 다음만 반환:
 - 계획 내용 (A 또는 B)
-- 사용자 승인을 받아야 하는 결정 사항 (있다면 명시 — 특히 features.md §10 입력 충돌 방침, 시스템 설정 opt-in)
+- 사용자 승인을 받아야 하는 결정 사항 (있다면 명시 — 특히 features.md §4 입력 정리, 시스템 설정 opt-in, 기능 추가(범위는 사용자가 정함))
 - 후속 서브에이전트 추천 (예: "구현 후 reviewer 호출 권장")
 
 ## 금지 사항

@@ -23,8 +23,8 @@ model: inherit
 | 그 밖의 `*.cs` (`Program.cs` 등) | docs/features.md, docs/roadmap.md |
 | 단계 완료 기준 충족·범위 변경 | docs/roadmap.md |
 | 파일 배치·흔적 정책·훅 구조·저널·DPI·권한 | docs/portable-design.md 해당 절 |
-| 새 단축키·마우스 조작 | docs/features.md §3·§4, 충돌이 있으면 §10 |
-| 새 설정 키 | docs/features.md §9 (공통 설정) 또는 해당 기능 절 |
+| 새 마우스 조작 | docs/features.md §4 입력 정리 (전역 단축키는 지금 없음 — 넣으려면 사용자 결정) |
+| 새 설정 키 | docs/features.md §3 (앱 기본 기능) 또는 해당 기능 절 |
 | `app.manifest` | CLAUDE.md (구현 원칙 영향 시), docs/portable-design.md §4 권한·§6 DPI |
 | `*.csproj`, `Directory.Build.*` | CLAUDE.md 「기술 스택」「빌드」 절, docs/portable-design.md §11 |
 | 테스트 추가 | docs/portable-design.md §12 검증 체크리스트와 맞는지 |

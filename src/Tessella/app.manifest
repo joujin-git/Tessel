@@ -27,7 +27,7 @@
     </windowsSettings>
   </application>
 
-  <!-- 설정 창의 Win32 표준 컨트롤에 현재 Windows 모양(Common Controls v6)을 쓴다. -->
+  <!-- 메시지 상자·작업 대화 상자(TaskDialog) 같은 Win32 표준 UI 에 현재 Windows 모양(Common Controls v6)을 쓴다. 설정 창은 없다. -->
   <dependency>
     <dependentAssembly>
       <assemblyIdentity type="win32" name="Microsoft.Windows.Common-Controls" version="6.0.0.0"

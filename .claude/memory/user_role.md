@@ -6,7 +6,7 @@ metadata:
   type: user
 ---
 
-joujin 은 비개발자 출신으로 Claude Code 를 사용해 Windows 앱을 바이브 코딩 스타일로 만드는 1인 개발자다. 이 저장소에서는 Tessella(AquaSnap·PowerToys 창 관리 기능을 합친 포터블 창 관리 앱, C#/.NET 10 NativeAOT)을 만든다. 같은 장비에서 KoEnVue(Windows IME 인디케이터) 등 다른 프로젝트도 진행 중이며, Tessella 하네스는 KoEnVue 하네스를 가져와 맞춘 것이다.
+joujin 은 비개발자 출신으로 Claude Code 를 사용해 Windows 앱을 바이브 코딩 스타일로 만드는 1인 개발자다. 이 저장소에서는 Tessella(창을 자석처럼 붙이고 미리 정한 구역에 맞추는 포터블 창 관리 앱 — 2026-12-12 범위를 줄임, C#/.NET 10 NativeAOT)을 만든다. 같은 장비에서 KoEnVue(Windows IME 인디케이터) 등 다른 프로젝트도 진행 중이며, Tessella 하네스는 KoEnVue 하네스를 가져와 맞춘 것이다.
 
 ## 함의
 

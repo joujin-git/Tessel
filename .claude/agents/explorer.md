@@ -19,7 +19,7 @@ model: haiku
 2. Grep 으로 정확한 위치 찾기 (`-n` 라인 번호 켜기)
 3. 필요하면 Read 로 컨텍스트 5-15줄 확인
 4. **여러 명명 규칙** 시도: `WindowRect`, `windowRect`, `window_rect`, `HWND`/`hwnd`/`nint`, Win32 상수 이름(`WM_NCHITTEST`, `EVENT_SYSTEM_MOVESIZESTART`) 등
-5. **기능 ID 로도 검색**: 코드 주석과 커밋 메시지에 기능 ID(예: `MAG-01`, `ZONE-01`)가 남아 있습니다 — `git grep -n "MAG-01"`, `git log --oneline --grep="DOCK-01"`. 기능 ID 정의는 [docs/features.md](../../docs/features.md)
+5. **기능 ID 로도 검색**: 코드 주석과 커밋 메시지에 기능 ID(예: `MAG-01`, `ZONE-01`)가 남아 있습니다 — `git grep -n "MAG-01"`, `git log --oneline --grep="MAG-01"`. 기능 ID 정의는 [docs/features.md](../../docs/features.md)
 
 ## 포터블 규칙 점검 부수 작업 (가벼운 휴리스틱 — 전수 검증 아님)
 탐색 중 눈에 띄면 보고 마지막에 명시. 정본은 CLAUDE.md 「포터블 절대 규칙」, 전수 점검은 reviewer 담당:

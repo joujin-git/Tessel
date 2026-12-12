@@ -60,7 +60,7 @@ const BUILD_SCHEMA = {
 const DIMENSIONS = [
   {
     key: 'correctness',
-    prompt: `Tessella (Windows 창 관리 앱 — AquaSnap·PowerToys 창 기능 통합, C#/.NET 10 NativeAOT 단일 exe, 완전 포터블) 의 다음 범위를 correctness 관점에서 리뷰하라: ${SCOPE}.
+    prompt: `Tessella (Windows 창 관리 앱 — 자석 흡착·구역 맞추기, C#/.NET 10 NativeAOT 단일 exe, 완전 포터블) 의 다음 범위를 correctness 관점에서 리뷰하라: ${SCOPE}.
 로직 버그, off-by-one, null/빈값 처리 누락, 잘못된 분기, 리소스 누수(핸들/GDI/Direct2D/메모리), 예외 경로의 상태 일관성을 본다. 창 좌표는 DWMWA_EXTENDED_FRAME_BOUNDS 기준인지, Per-Monitor V2 DPI·멀티 모니터·음수 좌표에서 틈/겹침이 생기지 않는지도 본다.
 각 발견에 file:line 과 근거를 명시. 추측이면 severity 를 낮게, 확실한 것만 critical/high.`,
   },
@@ -80,7 +80,7 @@ const DIMENSIONS = [
   {
     key: 'concurrency',
     prompt: `Tessella 의 다음 범위를 동시성/레이스 관점에서 리뷰하라: ${SCOPE}.
-Tessella 는 LL 마우스·키보드 훅 콜백 → 큐 → 처리 스레드, WinEvent 콜백, UI 메시지 루프(오버레이·트레이)로 이루어진다. LL 훅 콜백 안의 무거운 처리(즉시 반환 원칙 위반), 큐 경합, 공유 상태 접근(lock/volatile 누락), 설정 핫 리로드와 사용 사이의 경합, WndProc 재진입, 타임아웃 없는 SendMessage 로 응답 없는 창에 막히는 경로, 저널 쓰기 경합을 본다.
+Tessella 는 LL 마우스 훅 콜백(끄는 동안에만 걸고 푸는 경로 포함) → 큐 → 처리 스레드, WinEvent 콜백, UI 메시지 루프(오버레이·트레이)로 이루어진다. LL 훅 콜백 안의 무거운 처리(즉시 반환 원칙 위반), 큐 경합, 공유 상태 접근(lock/volatile 누락), 설정 핫 리로드와 사용 사이의 경합, WndProc 재진입, 타임아웃 없는 SendMessage 로 응답 없는 창에 막히는 경로, Tessella_state.json 쓰기 경합을 본다.
 각 발견에 file:line 과 재현 시나리오. 확실한 것만 high 이상.`,
   },
 ]
